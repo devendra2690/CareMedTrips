@@ -8,6 +8,7 @@ import {
   PlaneTakeoff,
   Shield,
   UserCircle,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +19,7 @@ const NAV_ITEMS = [
   { href: "/admin/visas", label: "Visas & VIL", icon: PlaneTakeoff },
   { href: "/admin/finance", label: "Finance & Payouts", icon: DollarSign },
   { href: "/admin/verifications", label: "Verifications", icon: BadgeCheck },
+  { href: "/admin/users", label: "Users & Invites", icon: Users },
   { href: "/admin/audit", label: "Audit Logs", icon: ClipboardList },
   { href: "/admin/profile", label: "Profile", icon: UserCircle },
 ];

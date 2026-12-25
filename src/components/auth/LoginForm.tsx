@@ -194,10 +194,21 @@ export function LoginForm({
         </div>
       )}
 
-      <p className="text-center text-xs text-slate-500">
-        Just researching surgeons?{" "}
-        <Link href="/doctors" className="font-medium text-teal-700 hover:underline">
-          Browse directory without signing in
+      <p className="text-center text-xs text-slate-600">
+        New patient?{" "}
+        <Link
+          href={
+            safeNext
+              ? `/signup?next=${encodeURIComponent(safeNext)}`
+              : "/signup"
+          }
+          className="font-semibold text-teal-700 hover:underline"
+        >
+          Create an account
+        </Link>
+        {" · "}
+        <Link href="/doctors" className="font-medium text-slate-600 hover:text-teal-700 hover:underline">
+          Browse directory
         </Link>
       </p>
     </div>
