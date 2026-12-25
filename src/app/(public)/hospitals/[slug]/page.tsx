@@ -25,6 +25,7 @@ import {
   getInitials,
 } from "@/components/public/format";
 import { TrackProfileView } from "@/components/tracking/TrackEvent";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { PageLoader } from "@/components/ui/PageLoader";
 import { getHospitalProfileBySlug } from "@/lib/queries/public";
 
@@ -115,8 +116,67 @@ async function HospitalProfileContent({
     notFound();
   }
 
+  const baseUrl = (process.env.APP_URL || "https://caremedtrips.com").replace(
+    /\/$/,
+    "",
+  );
+  const hospitalReviewCount = hospital.reviews.length;
+  const hospitalAvgRating =
+    hospitalReviewCount > 0
+      ? hospital.reviews.reduce((sum, r) => sum + r.rating, 0) /
+        hospitalReviewCount
+      : 0;
+  const hospitalJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Hospital",
+    name: hospital.name,
+    url: `${baseUrl}/hospitals/${hospital.slug}`,
+    ...(hospital.summary ? { description: hospital.summary } : {}),
+    ...(hospital.intlDeskPhoneE164
+      ? { telephone: hospital.intlDeskPhoneE164 }
+      : {}),
+    address: {
+      "@type": "PostalAddress",
+      ...(hospital.addressLine ? { streetAddress: hospital.addressLine } : {}),
+      addressLocality: hospital.city,
+      addressRegion: hospital.state,
+      ...(hospital.postalCode ? { postalCode: hospital.postalCode } : {}),
+      addressCountry: "IN",
+    },
+    ...(hospitalReviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(hospitalAvgRating.toFixed(2)),
+            reviewCount: hospitalReviewCount,
+          },
+        }
+      : {}),
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Hospitals",
+        item: `${baseUrl}/doctors`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: hospital.name,
+        item: `${baseUrl}/hospitals/${hospital.slug}`,
+      },
+    ],
+  };
+
   return (
     <div className="space-y-8">
+      <JsonLd data={hospitalJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <TrackProfileView entityType="HOSPITAL" entityId={hospital.id} />
 
       {/* Hospital Hero */}

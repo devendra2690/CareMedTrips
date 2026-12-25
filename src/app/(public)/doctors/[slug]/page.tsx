@@ -26,6 +26,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SlotPicker } from "@/components/booking/SlotPicker";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   formatCredentialType,
   formatDayOfWeek,
@@ -131,9 +132,65 @@ async function DoctorDossierContent({
   const introVideo = doctor.mediaAssets.find((m) => m.role === "VIDEO_INTRO");
   const galleryAssets = doctor.mediaAssets.filter((m) => m.role === "GALLERY");
   const consultNextUrl = encodeURIComponent(`/doctors/${doctor.slug}`);
+  const baseUrl = (process.env.APP_URL || "https://caremedtrips.com").replace(
+    /\/$/,
+    "",
+  );
+  const physicianJsonLd: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    name: doctor.fullName,
+    url: `${baseUrl}/doctors/${doctor.slug}`,
+    medicalSpecialty: doctor.primarySpecialty,
+    ...(doctor.bio ? { description: doctor.bio } : {}),
+    ...(primaryHospital
+      ? {
+          worksFor: {
+            "@type": "Hospital",
+            name: primaryHospital.name,
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: primaryHospital.city,
+              addressRegion: primaryHospital.state,
+              addressCountry: "IN",
+            },
+          },
+        }
+      : {}),
+    ...(doctor.reviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: Number(doctor.avgRating.toFixed(2)),
+            reviewCount: doctor.reviewCount,
+          },
+        }
+      : {}),
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Doctors",
+        item: `${baseUrl}/doctors`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: doctor.fullName,
+        item: `${baseUrl}/doctors/${doctor.slug}`,
+      },
+    ],
+  };
 
   return (
     <div className="space-y-8">
+      <JsonLd data={physicianJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <TrackProfileView entityType="DOCTOR" entityId={doctor.id} />
 
       {/* Hero Header */}

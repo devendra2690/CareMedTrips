@@ -8,6 +8,7 @@ import {
   Video,
 } from "lucide-react";
 import Link from "next/link";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
 
 const TRUST_PILLARS = [
@@ -56,8 +57,45 @@ const JOURNEY_STEPS = [
 ];
 
 export default function HomePage() {
+  const baseUrl = (process.env.APP_URL || "https://caremedtrips.com").replace(
+    /\/$/,
+    "",
+  );
+  const organizationJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    name: "CareMedTrips",
+    url: baseUrl,
+    logo: `${baseUrl}/apple-icon`,
+    description:
+      "End-to-end medical tourism coordination connecting international patients with verified NMC & FRCS surgeons and JCI & NABH accredited hospitals in India.",
+    areaServed: "Worldwide",
+    medicalSpecialty: [
+      "Orthopedic",
+      "Cardiovascular",
+      "Oncologic",
+      "Neurologic",
+    ],
+  };
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "CareMedTrips",
+    url: baseUrl,
+    potentialAction: {
+      "@type": "SearchAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate: `${baseUrl}/doctors?q={search_term_string}`,
+      },
+      "query-input": "required name=search_term_string",
+    },
+  };
+
   return (
     <main>
+      <JsonLd data={organizationJsonLd} />
+      <JsonLd data={websiteJsonLd} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-teal-50/40 to-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
