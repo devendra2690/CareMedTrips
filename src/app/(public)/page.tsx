@@ -1,0 +1,232 @@
+import {
+  ArrowRight,
+  Building2,
+  ClipboardCheck,
+  Plane,
+  Search,
+  ShieldCheck,
+  Video,
+} from "lucide-react";
+import Link from "next/link";
+
+const TRUST_PILLARS = [
+  {
+    icon: ShieldCheck,
+    title: "Verified NMC & FRCS Surgeons",
+    description:
+      "Every surgeon dossier includes verified council registrations, fellowships, audited procedure volumes, and external registry links.",
+  },
+  {
+    icon: Building2,
+    title: "Direct Hospital Payment",
+    description:
+      "Settle treatment deposits directly with JCI & NABH accredited partner hospitals with transparent package inclusions and exclusions.",
+  },
+  {
+    icon: Plane,
+    title: "End-to-End Visa & Travel",
+    description:
+      "From Visa Invitation Letters (VIL) and medical document vaults to airport pickup, recovery hotels, and post-discharge follow-ups.",
+  },
+];
+
+const JOURNEY_STEPS = [
+  {
+    step: "01",
+    icon: Search,
+    title: "Vet surgeons & hospitals openly",
+    description:
+      "Browse credentials, audited surgical volumes, accreditations, and indicative USD package ranges—no account required.",
+  },
+  {
+    step: "02",
+    icon: Video,
+    title: "Consult directly on video",
+    description:
+      "Share scans in the encrypted document vault and speak with your surgeon to confirm clinical fit and a written hospital quote.",
+  },
+  {
+    step: "03",
+    icon: ClipboardCheck,
+    title: "Travel & recover with full support",
+    description:
+      "Receive your Visa Invitation Letter, coordinated travel logistics, inpatient care tracking, and scheduled post-op follow-ups.",
+  },
+];
+
+export default function HomePage() {
+  return (
+    <main>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-teal-50/40 to-slate-50">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 ring-1 ring-inset ring-teal-700/20">
+              <ShieldCheck className="h-3.5 w-3.5" />
+              JCI &amp; NABH Accredited Indian Hospitals
+            </span>
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+              Trusted Surgical Care in India,{" "}
+              <span className="text-teal-700">Verified Before You Fly</span>
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+              Compare vetted specialists by audited procedure volume, medical
+              credentials, and transparent hospital packages—then coordinate your
+              consultation, visa, and travel in one place.
+            </p>
+
+            {/* Quick Search Bar routing to /doctors */}
+            <form
+              action="/doctors"
+              method="GET"
+              className="mx-auto mt-8 flex max-w-2xl flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-md sm:flex-row sm:items-center"
+            >
+              <div className="relative flex-1">
+                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  name="q"
+                  placeholder="Search surgeon, procedure, or city (e.g. Knee, CABG)…"
+                  className="w-full rounded-xl bg-transparent py-2.5 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none"
+                />
+              </div>
+              <select
+                name="specialty"
+                defaultValue=""
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none sm:w-44"
+              >
+                <option value="">All specialties</option>
+                <option value="Orthopedics">Orthopedics</option>
+                <option value="Cardiac Surgery">Cardiac Surgery</option>
+              </select>
+              <button
+                type="submit"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
+              >
+                Search
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500">
+              <span>Popular searches:</span>
+              <Link
+                href="/doctors?q=Knee"
+                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+              >
+                Robotic Knee Replacement
+              </Link>
+              <Link
+                href="/doctors?q=CABG"
+                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+              >
+                Off-Pump CABG
+              </Link>
+              <Link
+                href="/doctors?city=Mumbai"
+                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+              >
+                Mumbai
+              </Link>
+              <Link
+                href="/doctors?city=Chennai"
+                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+              >
+                Chennai
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Pillars */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {TRUST_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={pillar.title}
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+              >
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700">
+                  <Icon className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-lg font-semibold text-slate-900">
+                  {pillar.title}
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                  {pillar.description}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 3-Step Patient Journey */}
+      <section
+        id="how-it-works"
+        className="border-y border-slate-200 bg-white py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
+              How It Works
+            </p>
+            <h2 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
+              Three calm steps from research to recovery
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {JOURNEY_STEPS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.step}
+                  className="rounded-2xl border border-slate-200 bg-slate-50 p-6"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold tracking-widest text-teal-700">
+                      STEP {item.step}
+                    </span>
+                    <Icon className="h-5 w-5 text-slate-500" />
+                  </div>
+                  <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom CTA */}
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-gradient-to-r from-slate-900 to-teal-900 p-8 text-white sm:flex-row sm:items-center sm:p-10">
+          <div className="max-w-xl">
+            <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Ready to compare verified surgical dossiers?
+            </h2>
+            <p className="mt-2 text-sm text-teal-100 sm:text-base">
+              Inspect NMC registrations, outcomes, and transparent hospital
+              package pricing before sharing any personal details.
+            </p>
+          </div>
+          <Link
+            href="/doctors"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition-colors hover:bg-teal-50"
+          >
+            Browse Doctors
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+      </section>
+    </main>
+  );
+}

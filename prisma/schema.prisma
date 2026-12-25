@@ -1,0 +1,1268 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum MediaEntityType {
+  DOCTOR
+  HOSPITAL
+  TREATMENT_PACKAGE
+
+  @@map("media_entity_type")
+}
+
+enum MediaRole {
+  AVATAR
+  COVER
+  GALLERY
+  VIDEO_INTRO
+  ACCREDITATION
+
+  @@map("media_role")
+}
+
+enum LinkEntityType {
+  DOCTOR
+  HOSPITAL
+
+  @@map("link_entity_type")
+}
+
+enum LinkCategory {
+  WEBSITE
+  NMC_REGISTRY
+  LINKEDIN
+  PUBMED
+  GOOGLE_SCHOLAR
+  YOUTUBE
+  CLINICAL_PROFILE
+  SOCIAL
+  OTHER
+
+  @@map("link_category")
+}
+
+enum CredentialType {
+  DEGREE
+  FELLOWSHIP
+  BOARD_CERT
+  LICENSE
+  OBSERVERSHIP
+  AWARD
+
+  @@map("credential_type")
+}
+
+enum ReviewStatus {
+  PENDING
+  PUBLISHED
+  HIDDEN
+
+  @@map("review_status")
+}
+
+enum HospitalContactRole {
+  INTL_DESK
+  CLINICAL_COORD
+  FINANCE
+  BILLING
+  EMERGENCY
+
+  @@map("hospital_contact_role")
+}
+
+enum AppointmentType {
+  INITIAL_CONSULT
+  POST_OP_FOLLOW_UP
+
+  @@map("appointment_type")
+}
+
+enum AppointmentStatus {
+  PENDING_REVIEW
+  RESCHEDULE_PROPOSED
+  DOCS_REQUESTED
+  DOCS_SUBMITTED
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+
+  @@map("appointment_status")
+}
+
+enum DocStage {
+  PRE_CONSULT
+  VISA_TRAVEL
+  INPATIENT
+  POST_DISCHARGE
+
+  @@map("doc_stage")
+}
+
+enum DocDirection {
+  REQUESTED_FROM_PATIENT
+  REQUESTED_FROM_HOSPITAL
+  PROACTIVE_UPLOAD
+
+  @@map("doc_direction")
+}
+
+enum DocStatus {
+  REQUESTED
+  UPLOADED
+  APPROVED
+  REJECTED
+  NOT_APPLICABLE
+
+  @@map("doc_status")
+}
+
+enum CaseStatus {
+  INTAKE_PENDING
+  ROUTED_TO_HOSPITALS
+  QUOTED
+  QUOTE_ACCEPTED
+  DEPOSIT_PAID
+  VISA_PREP
+  VISA_APPROVED
+  TRAVEL_CONFIRMED
+  IN_TREATMENT
+  RECOVERY
+  COMPLETED
+  CANCELLED
+
+  @@map("case_status")
+}
+
+enum QuoteStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+
+  @@map("quote_status")
+}
+
+enum VisaStatus {
+  PASSPORT_PENDING
+  VIL_REQUESTED
+  VIL_ISSUED
+  APPLIED_BY_PATIENT
+  APPROVED
+  REJECTED
+
+  @@map("visa_status")
+}
+
+enum TravelStatus {
+  PENDING_PLANNING
+  OPTIONS_SHARED
+  BOOKED
+  ARRIVED_IN_INDIA
+  DEPARTED
+  CANCELLED
+
+  @@map("travel_status")
+}
+
+enum MessageSenderRole {
+  PATIENT
+  DOCTOR
+  HOSPITAL
+  COORDINATOR
+  REFERRAL_AGENT
+  TRAVEL_AGENT
+
+  @@map("message_sender_role")
+}
+
+enum MessageVisibility {
+  ALL_PARTICIPANTS
+  LOGISTICS_ONLY
+  INTERNAL_ONLY
+
+  @@map("message_visibility")
+}
+
+enum CommissionType {
+  PERCENTAGE
+  FIXED_FEE
+
+  @@map("commission_type")
+}
+
+enum InvoiceStatus {
+  DRAFT
+  DUE
+  PARTIALLY_PAID
+  PAID
+  DISPUTED
+  WAIVED
+
+  @@map("invoice_status")
+}
+
+enum AgentType {
+  INDIVIDUAL_FACILITATOR
+  AGENCY
+  REFERRING_DOCTOR
+  PATIENT_REFERRER
+  TRAVEL_PARTNER
+
+  @@map("agent_type")
+}
+
+enum AgentCommissionModel {
+  PCT_OF_PLATFORM_FEE
+  PCT_OF_HOSPITAL_BILL
+  FIXED_FEE
+
+  @@map("agent_commission_model")
+}
+
+enum ReferralStatus {
+  SUBMITTED
+  QUALIFIED
+  CONVERTED
+  DISQUALIFIED
+  EXPIRED
+
+  @@map("referral_status")
+}
+
+enum AgentPayoutStatus {
+  PENDING_HOSPITAL_RECEIPT
+  DUE
+  PAID
+  ON_HOLD
+  CANCELLED
+
+  @@map("agent_payout_status")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 1. DISCOVERY, TRUST & SUPPLY
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Hospital {
+  id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  slug        String  @unique
+  name        String
+  city        String
+  state       String
+  countryCode String  @default("IN") @map("country_code") @db.Char(2)
+  addressLine String? @map("address_line")
+  postalCode  String? @map("postal_code")
+  latitude    Float?
+  longitude   Float?
+
+  jciAccredited         Boolean  @default(false) @map("jci_accredited")
+  nabhAccredited        Boolean  @default(false) @map("nabh_accredited")
+  nablLabAccredited     Boolean  @default(false) @map("nabl_lab_accredited")
+  totalBeds             Int?     @map("total_beds")
+  icuBeds               Int?     @map("icu_beds")
+  hasIntlPatientWing    Boolean  @default(false) @map("has_intl_patient_wing")
+  hasDedicatedBloodBank Boolean  @default(true) @map("has_dedicated_blood_bank")
+  has24x7Emergency      Boolean  @default(true) @map("has_24x7_emergency")
+  languagesSupported    String[] @default(["en"]) @map("languages_supported")
+
+  intlDeskPhoneE164       String? @map("intl_desk_phone_e164")
+  emergencyPhoneE164      String? @map("emergency_phone_e164")
+  paymentInstructionsJson Json    @default("{}") @map("payment_instructions_json")
+
+  summary         String?
+  establishedYear Int?     @map("established_year") @db.SmallInt
+  isVerified      Boolean  @default(false) @map("is_verified")
+  isActive        Boolean  @default(true) @map("is_active")
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt       DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  doctors              DoctorHospital[]
+  contacts             HospitalContact[]
+  availabilities       DoctorAvailability[]
+  packages             TreatmentPackage[]
+  reviews              Review[]
+  cases                Case[]
+  quotes               Quote[]
+  commissionAgreements HospitalCommissionAgreement[]
+  commissionInvoices   CommissionInvoice[]
+  commissionPayments   CommissionPayment[]
+  delegates            PortalDelegate[]
+
+  @@index([city], name: "idx_hospitals_city")
+  @@index([jciAccredited, nabhAccredited], name: "idx_hospitals_accreditation")
+  @@map("hospitals")
+}
+
+model HospitalContact {
+  id          String              @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  hospitalId  String              @map("hospital_id") @db.Uuid
+  roleType    HospitalContactRole @map("role_type")
+  contactName String              @map("contact_name")
+  designation String?
+  email       String?
+  phoneE164   String?             @map("phone_e164")
+  isPrimary   Boolean             @default(false) @map("is_primary")
+  isActive    Boolean             @default(true) @map("is_active")
+  createdAt   DateTime            @default(now()) @map("created_at") @db.Timestamptz
+
+  hospital Hospital @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+
+  @@index([hospitalId, roleType], name: "idx_hospital_contacts_role")
+  @@map("hospital_contacts")
+}
+
+model Doctor {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  authUserId       String?  @unique @map("auth_user_id")
+  slug             String   @unique
+  fullName         String   @map("full_name")
+  title            String?
+  primarySpecialty String   @map("primary_specialty")
+  subSpecialties   String[] @default([]) @map("sub_specialties")
+  bio              String?
+
+  registrationNumber  String?  @map("registration_number")
+  registrationCouncil String?  @map("registration_council")
+  yearsExperience     Int?     @map("years_experience") @db.SmallInt
+  languagesSpoken     String[] @default(["en"]) @map("languages_spoken")
+  consultationFeeUsd  Decimal? @map("consultation_fee_usd") @db.Decimal(8, 2)
+
+  avgRating   Decimal @default(0.00) @map("avg_rating") @db.Decimal(3, 2)
+  reviewCount Int     @default(0) @map("review_count")
+
+  isVerified Boolean  @default(false) @map("is_verified")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  hospitals            DoctorHospital[]
+  credentials          DoctorCredential[]
+  procedureVolumes     DoctorProcedureVolume[]
+  availabilities       DoctorAvailability[]
+  blockedDates         DoctorBlockedDate[]
+  packages             TreatmentPackage[]
+  appointments         Appointment[]
+  reviews              Review[]
+  cases                Case[]
+  quotes               Quote[]
+  commissionAgreements HospitalCommissionAgreement[]
+  commissionInvoices   CommissionInvoice[]
+  delegates            PortalDelegate[]
+
+  @@index([primarySpecialty], name: "idx_doctors_specialty")
+  @@map("doctors")
+}
+
+model DoctorHospital {
+  doctorId   String  @map("doctor_id") @db.Uuid
+  hospitalId String  @map("hospital_id") @db.Uuid
+  department String?
+  roleTitle  String? @map("role_title")
+  isPrimary  Boolean @default(false) @map("is_primary")
+  isActive   Boolean @default(true) @map("is_active")
+
+  doctor   Doctor   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  hospital Hospital @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+
+  @@id([doctorId, hospitalId])
+  @@map("doctor_hospitals")
+}
+
+model DoctorCredential {
+  id              String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId        String         @map("doctor_id") @db.Uuid
+  credentialType  CredentialType @map("credential_type")
+  title           String
+  institution     String
+  countryCode     String?        @map("country_code") @db.Char(2)
+  yearAwarded     Int?           @map("year_awarded") @db.SmallInt
+  credentialId    String?        @map("credential_id")
+  verificationUrl String?        @map("verification_url")
+  isVerified      Boolean        @default(false) @map("is_verified")
+  sortOrder       Int            @default(0) @map("sort_order") @db.SmallInt
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, sortOrder], name: "idx_doctor_credentials_doc")
+  @@map("doctor_credentials")
+}
+
+model DoctorProcedureVolume {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId            String   @map("doctor_id") @db.Uuid
+  procedureName       String   @map("procedure_name")
+  specialty           String
+  totalPerformed      Int      @map("total_performed")
+  annualVolume        Int?     @map("annual_volume")
+  successRatePct      Decimal? @map("success_rate_pct") @db.Decimal(5, 2)
+  avgHospitalStayDays Decimal? @map("avg_hospital_stay_days") @db.Decimal(4, 1)
+  dataSource          String?  @map("data_source")
+  asOfYear            Int?     @map("as_of_year") @db.SmallInt
+  isVerified          Boolean  @default(false) @map("is_verified")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId], name: "idx_procedure_volumes_doc")
+  @@index([procedureName], name: "idx_procedure_volumes_proc")
+  @@map("doctor_procedure_volumes")
+}
+
+model DoctorAvailability {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId         String   @map("doctor_id") @db.Uuid
+  hospitalId       String?  @map("hospital_id") @db.Uuid
+  dayOfWeek        Int      @map("day_of_week") @db.SmallInt
+  startTimeLocal   DateTime @map("start_time_local") @db.Time
+  endTimeLocal     DateTime @map("end_time_local") @db.Time
+  slotDurationMins Int      @default(30) @map("slot_duration_mins") @db.SmallInt
+  timezone         String   @default("Asia/Kolkata")
+  isActive         Boolean  @default(true) @map("is_active")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  doctor   Doctor    @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  hospital Hospital? @relation(fields: [hospitalId], references: [id], onDelete: SetNull)
+
+  @@index([doctorId, dayOfWeek], name: "idx_doc_avail_lookup")
+  @@map("doctor_availability")
+}
+
+model DoctorBlockedDate {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId  String   @map("doctor_id") @db.Uuid
+  startUtc  DateTime @map("start_utc") @db.Timestamptz
+  endUtc    DateTime @map("end_utc") @db.Timestamptz
+  reason    String?
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, startUtc, endUtc], name: "idx_doc_blocked_range")
+  @@map("doctor_blocked_dates")
+}
+
+model PortalDelegate {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  authUserId String   @unique @map("auth_user_id")
+  fullName   String   @map("full_name")
+  email      String   @unique
+  doctorId   String?  @map("doctor_id") @db.Uuid
+  hospitalId String?  @map("hospital_id") @db.Uuid
+  roleLabel  String   @map("role_label")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  doctor   Doctor?   @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  hospital Hospital? @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+
+  @@map("portal_delegates")
+}
+
+model MediaAsset {
+  id            String          @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entityType    MediaEntityType @map("entity_type")
+  entityId      String          @map("entity_id") @db.Uuid
+  role          MediaRole       @default(GALLERY)
+  storageKey    String          @unique @map("storage_key")
+  mimeType      String          @map("mime_type")
+  widthPx       Int?            @map("width_px")
+  heightPx      Int?            @map("height_px")
+  fileSizeBytes Int?            @map("file_size_bytes")
+  altText       String?         @map("alt_text")
+  caption       String?
+  sortOrder     Int             @default(0) @map("sort_order") @db.SmallInt
+  isPrimary     Boolean         @default(false) @map("is_primary")
+  uploadedBy    String?         @map("uploaded_by") @db.Uuid
+  createdAt     DateTime        @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([entityType, entityId, role, sortOrder], name: "idx_media_entity_lookup")
+  @@map("media_assets")
+}
+
+model ExternalLink {
+  id         String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  entityType LinkEntityType @map("entity_type")
+  entityId   String         @map("entity_id") @db.Uuid
+  category   LinkCategory   @default(WEBSITE)
+  label      String?
+  url        String
+  isVerified Boolean        @default(false) @map("is_verified")
+  sortOrder  Int            @default(0) @map("sort_order") @db.SmallInt
+  isActive   Boolean        @default(true) @map("is_active")
+  createdAt  DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt  DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@unique([entityType, entityId, url], name: "idx_external_links_unique_url")
+  @@index([entityType, entityId, sortOrder], name: "idx_external_links_entity")
+  @@map("external_links")
+}
+
+model TreatmentPackage {
+  id                  String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId            String   @map("doctor_id") @db.Uuid
+  hospitalId          String   @map("hospital_id") @db.Uuid
+  title               String
+  specialty           String
+  description         String?
+  priceMinUsd         Decimal  @map("price_min_usd") @db.Decimal(10, 2)
+  priceMaxUsd         Decimal  @map("price_max_usd") @db.Decimal(10, 2)
+  currency            String   @default("USD") @db.Char(3)
+  estimatedStayDays   Int?     @map("estimated_stay_days") @db.SmallInt
+  inclusions          Json     @default("[]")
+  exclusions          Json     @default("[]")
+  defaultDocChecklist Json     @default("[]") @map("default_doc_checklist")
+  isActive            Boolean  @default(true) @map("is_active")
+  createdAt           DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  doctor       Doctor        @relation(fields: [doctorId], references: [id])
+  hospital     Hospital      @relation(fields: [hospitalId], references: [id])
+  appointments Appointment[]
+  cases        Case[]
+
+  @@map("treatment_packages")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 2. PATIENTS, PREFERENCES & GUEST ACTIVITY TRACKING
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Patient {
+  id                String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  authUserId        String? @unique @map("auth_user_id")
+  referredByAgentId String? @map("referred_by_agent_id") @db.Uuid
+
+  fullName    String    @map("full_name")
+  email       String    @unique
+  phoneE164   String?   @map("phone_e164")
+  dateOfBirth DateTime? @map("date_of_birth") @db.Date
+  gender      String?
+
+  countryOfResidence      String  @map("country_of_residence") @db.Char(2)
+  nationality             String? @db.Char(2)
+  timezone                String?
+  preferredLanguage       String  @default("en") @map("preferred_language")
+  preferredContactChannel String  @default("whatsapp") @map("preferred_contact_channel")
+
+  consentToContact            Boolean   @default(false) @map("consent_to_contact")
+  consentToShareWithHospitals Boolean   @default(false) @map("consent_to_share_with_hospitals")
+  marketingOptIn              Boolean   @default(false) @map("marketing_opt_in")
+  consentedAt                 DateTime? @map("consented_at") @db.Timestamptz
+
+  emergencyContactName     String? @map("emergency_contact_name")
+  emergencyContactPhone    String? @map("emergency_contact_phone")
+  emergencyContactRelation String? @map("emergency_contact_relation")
+
+  isActive      Boolean   @default(true) @map("is_active")
+  deactivatedAt DateTime? @map("deactivated_at") @db.Timestamptz
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt     DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  referredByAgent Agent?             @relation(fields: [referredByAgentId], references: [id])
+  preferences     PatientPreference?
+  sessions        VisitorSession[]
+  searchEvents    SearchEvent[]
+  profileViews    ProfileView[]
+  appointments    Appointment[]
+  documents       CaseDocument[]
+  cases           Case[]
+  reviews         Review[]
+  agentReferrals  AgentReferral[]
+  consentEvents   ConsentEvent[]
+
+  @@index([countryOfResidence], name: "idx_patients_country")
+  @@map("patients")
+}
+
+model PatientPreference {
+  patientId              String   @id @map("patient_id") @db.Uuid
+  preferredCities        String[] @default([]) @map("preferred_cities")
+  preferredLanguages     String[] @default(["en"]) @map("preferred_languages")
+  doctorGenderPreference String   @default("NO_PREFERENCE") @map("doctor_gender_preference")
+  budgetMinUsd           Decimal? @map("budget_min_usd") @db.Decimal(10, 2)
+  budgetMaxUsd           Decimal? @map("budget_max_usd") @db.Decimal(10, 2)
+  preferredAccreditation String   @default("ANY") @map("preferred_accreditation")
+
+  preferredContactChannel String  @default("whatsapp") @map("preferred_contact_channel")
+  contactWindowLocal      String? @map("contact_window_local")
+  allowMarketingUpdates   Boolean @default(false) @map("allow_marketing_updates")
+
+  roomTypePreference  String   @default("PRIVATE") @map("room_type_preference")
+  dietaryPreferences  String[] @default([]) @map("dietary_preferences")
+  needsInterpreter    Boolean  @default(false) @map("needs_interpreter")
+  interpreterLanguage String?  @map("interpreter_language")
+
+  flightCabinPreference String   @default("ECONOMY") @map("flight_cabin_preference")
+  hotelTierPreference   String   @default("MID_RANGE") @map("hotel_tier_preference")
+  needsWheelchair       Boolean  @default(false) @map("needs_wheelchair")
+  needsAttendantBed     Boolean  @default(false) @map("needs_attendant_bed")
+  otherNotes            String?  @map("other_notes")
+  updatedAt             DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@map("patient_preferences")
+}
+
+model VisitorSession {
+  id                String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  visitorId         String  @map("visitor_id") @db.Uuid
+  patientId         String? @map("patient_id") @db.Uuid
+  referredByAgentId String? @map("referred_by_agent_id") @db.Uuid
+
+  utmSource   String? @map("utm_source")
+  utmMedium   String? @map("utm_medium")
+  utmCampaign String? @map("utm_campaign")
+  referrerUrl String? @map("referrer_url")
+  countryCode String? @map("country_code") @db.Char(2)
+  deviceType  String? @map("device_type")
+
+  startedAt  DateTime  @default(now()) @map("started_at") @db.Timestamptz
+  lastSeenAt DateTime  @default(now()) @map("last_seen_at") @db.Timestamptz
+  endedAt    DateTime? @map("ended_at") @db.Timestamptz
+
+  patient         Patient?      @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  referredByAgent Agent?        @relation(fields: [referredByAgentId], references: [id], onDelete: SetNull)
+  searchEvents    SearchEvent[]
+  profileViews    ProfileView[]
+
+  @@index([visitorId], name: "idx_visitor_sessions_visitor")
+  @@index([patientId], name: "idx_visitor_sessions_patient")
+  @@map("visitor_sessions")
+}
+
+model SearchEvent {
+  id              String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId       String   @map("session_id") @db.Uuid
+  visitorId       String   @map("visitor_id") @db.Uuid
+  patientId       String?  @map("patient_id") @db.Uuid
+  queryText       String?  @map("query_text")
+  filtersJson     Json     @default("{}") @map("filters_json")
+  resultCount     Int      @default(0) @map("result_count")
+  clickedDoctorId String?  @map("clicked_doctor_id") @db.Uuid
+  createdAt       DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  session VisitorSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  patient Patient?       @relation(fields: [patientId], references: [id], onDelete: SetNull)
+
+  @@index([sessionId], name: "idx_search_events_session")
+  @@index([createdAt(sort: Desc)], name: "idx_search_events_created")
+  @@map("search_events")
+}
+
+model ProfileView {
+  id              String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  sessionId       String    @map("session_id") @db.Uuid
+  visitorId       String    @map("visitor_id") @db.Uuid
+  patientId       String?   @map("patient_id") @db.Uuid
+  entityType      String    @map("entity_type")
+  entityId        String    @map("entity_id") @db.Uuid
+  durationSeconds Int       @default(0) @map("duration_seconds")
+  maxScrollPct    Int       @default(0) @map("max_scroll_pct") @db.SmallInt
+  videoPlayed     Boolean   @default(false) @map("video_played")
+  addedToCompare  Boolean   @default(false) @map("added_to_compare")
+  enteredAt       DateTime  @default(now()) @map("entered_at") @db.Timestamptz
+  lastHeartbeatAt DateTime  @default(now()) @map("last_heartbeat_at") @db.Timestamptz
+  exitedAt        DateTime? @map("exited_at") @db.Timestamptz
+
+  session VisitorSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  patient Patient?       @relation(fields: [patientId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId], name: "idx_profile_views_entity")
+  @@index([visitorId, enteredAt(sort: Desc)], name: "idx_profile_views_visitor")
+  @@index([patientId, enteredAt(sort: Desc)], name: "idx_profile_views_patient")
+  @@map("profile_views")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 3. APPOINTMENTS, FOLLOW-UPS, DOCUMENTS & REVIEWS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Appointment {
+  id        String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  patientId String  @map("patient_id") @db.Uuid
+  doctorId  String  @map("doctor_id") @db.Uuid
+  packageId String? @map("package_id") @db.Uuid
+  caseId    String? @map("case_id") @db.Uuid
+
+  appointmentType   AppointmentType   @default(INITIAL_CONSULT) @map("appointment_type")
+  followUpSequence  Int?              @map("follow_up_sequence") @db.SmallInt
+  status            AppointmentStatus @default(PENDING_REVIEW)
+  scheduledStartUtc DateTime          @map("scheduled_start_utc") @db.Timestamptz
+  durationMinutes   Int               @default(30) @map("duration_minutes") @db.SmallInt
+
+  meetingProvider         String? @map("meeting_provider")
+  meetingUrl              String? @map("meeting_url")
+  doctorNotes             String? @map("doctor_notes")
+  internalClinicalNote    String? @map("internal_clinical_note")
+  isNoteSharedWithPatient Boolean @default(false) @map("is_note_shared_with_patient")
+
+  isComplimentary  Boolean @default(false) @map("is_complimentary")
+  feeAmount        Decimal @default(0.00) @map("fee_amount") @db.Decimal(10, 2)
+  feeCurrency      String  @default("USD") @map("fee_currency") @db.Char(3)
+  paymentStatus    String  @default("NOT_REQUIRED") @map("payment_status")
+  paymentReference String? @map("payment_reference")
+
+  teleconsultConsent Boolean   @default(false) @map("teleconsult_consent")
+  consentRecordedAt  DateTime? @map("consent_recorded_at") @db.Timestamptz
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  patient      Patient            @relation(fields: [patientId], references: [id])
+  doctor       Doctor             @relation(fields: [doctorId], references: [id])
+  package      TreatmentPackage?  @relation(fields: [packageId], references: [id])
+  linkedCase   Case?              @relation("CaseFollowUps", fields: [caseId], references: [id], onDelete: SetNull)
+  promotedCase Case?              @relation("SourceAppointment")
+  documents    CaseDocument[]
+  reminders    FollowUpReminder[]
+  messages     CaseMessage[]
+  reviews      Review[]
+
+  @@index([patientId, scheduledStartUtc(sort: Desc)], name: "idx_appointments_patient")
+  @@index([doctorId, status], name: "idx_appointments_doctor")
+  @@map("appointments")
+}
+
+model FollowUpReminder {
+  id            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  appointmentId String    @map("appointment_id") @db.Uuid
+  recipientRole String    @map("recipient_role")
+  channel       String
+  remindAtUtc   DateTime  @map("remind_at_utc") @db.Timestamptz
+  sentAt        DateTime? @map("sent_at") @db.Timestamptz
+  status        String    @default("PENDING")
+
+  appointment Appointment @relation(fields: [appointmentId], references: [id], onDelete: Cascade)
+
+  @@index([remindAtUtc], name: "idx_followup_reminders_due")
+  @@map("follow_up_reminders")
+}
+
+model CaseDocument {
+  id            String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  patientId     String  @map("patient_id") @db.Uuid
+  appointmentId String? @map("appointment_id") @db.Uuid
+  caseId        String? @map("case_id") @db.Uuid
+
+  stage     DocStage
+  direction DocDirection @default(REQUESTED_FROM_PATIENT)
+  docType   String       @map("doc_type")
+  label     String
+  notes     String?
+
+  requestedByRole String? @map("requested_by_role")
+  requestedById   String? @map("requested_by_id")
+  uploadedByRole  String? @map("uploaded_by_role")
+  uploadedById    String? @map("uploaded_by_id")
+
+  storageKey    String? @map("storage_key")
+  fileName      String? @map("file_name")
+  mimeType      String? @map("mime_type")
+  fileSizeBytes Int?    @map("file_size_bytes")
+
+  isRequired         Boolean   @default(false) @map("is_required")
+  isVisibleToPatient Boolean   @default(true) @map("is_visible_to_patient")
+  status             DocStatus @default(REQUESTED)
+  rejectionReason    String?   @map("rejection_reason")
+
+  requestedAt DateTime  @default(now()) @map("requested_at") @db.Timestamptz
+  uploadedAt  DateTime? @map("uploaded_at") @db.Timestamptz
+  reviewedAt  DateTime? @map("reviewed_at") @db.Timestamptz
+  updatedAt   DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  patient     Patient       @relation(fields: [patientId], references: [id])
+  appointment Appointment?  @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  case        Case?         @relation(fields: [caseId], references: [id], onDelete: SetNull)
+  messages    CaseMessage[]
+
+  @@index([patientId, stage, status], name: "idx_case_docs_patient_stage")
+  @@index([caseId, stage], name: "idx_case_docs_case_stage")
+  @@index([appointmentId], name: "idx_case_docs_appointment")
+  @@map("case_documents")
+}
+
+model Review {
+  id            String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  doctorId      String  @map("doctor_id") @db.Uuid
+  hospitalId    String? @map("hospital_id") @db.Uuid
+  patientId     String? @map("patient_id") @db.Uuid
+  appointmentId String? @map("appointment_id") @db.Uuid
+
+  procedureName      String?      @map("procedure_name")
+  patientCountryCode String?      @map("patient_country_code") @db.Char(2)
+  rating             Int          @db.SmallInt
+  headline           String?
+  body               String
+  isVerifiedPatient  Boolean      @default(false) @map("is_verified_patient")
+  status             ReviewStatus @default(PENDING)
+  createdAt          DateTime     @default(now()) @map("created_at") @db.Timestamptz
+  publishedAt        DateTime?    @map("published_at") @db.Timestamptz
+
+  doctor      Doctor       @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  hospital    Hospital?    @relation(fields: [hospitalId], references: [id], onDelete: SetNull)
+  patient     Patient?     @relation(fields: [patientId], references: [id], onDelete: SetNull)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@index([doctorId, publishedAt(sort: Desc)], name: "idx_reviews_doctor_pub")
+  @@index([hospitalId, publishedAt(sort: Desc)], name: "idx_reviews_hospital_pub")
+  @@map("reviews")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 4. ACTIVE CASES, QUOTES, VISAS, TRAVEL, MESSAGING & AUDIT
+// ─────────────────────────────────────────────────────────────────────────────
+
+model Case {
+  id                    String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  patientId             String  @map("patient_id") @db.Uuid
+  assignedCoordinatorId String? @map("assigned_coordinator_id")
+  referredByAgentId     String? @map("referred_by_agent_id") @db.Uuid
+  primaryDoctorId       String? @map("primary_doctor_id") @db.Uuid
+  primaryHospitalId     String? @map("primary_hospital_id") @db.Uuid
+  appointmentId         String? @unique @map("appointment_id") @db.Uuid
+  packageId             String? @map("package_id") @db.Uuid
+
+  status        CaseStatus @default(INTAKE_PENDING)
+  priority      String     @default("NORMAL")
+  internalNotes String?    @map("internal_notes")
+  slaDueAt      DateTime?  @map("sla_due_at") @db.Timestamptz
+
+  expectedArrivalDate   DateTime? @map("expected_arrival_date") @db.Date
+  admissionDate         DateTime? @map("admission_date") @db.Date
+  procedureDate         DateTime? @map("procedure_date") @db.Date
+  expectedDischargeDate DateTime? @map("expected_discharge_date") @db.Date
+  actualDischargeDate   DateTime? @map("actual_discharge_date") @db.Date
+  estimatedStayDays     Int?      @map("estimated_stay_days") @db.SmallInt
+  estimatedRecoveryDays Int?      @map("estimated_recovery_days") @db.SmallInt
+
+  indicativeCostMin     Decimal? @map("indicative_cost_min") @db.Decimal(12, 2)
+  indicativeCostMax     Decimal? @map("indicative_cost_max") @db.Decimal(12, 2)
+  costCurrency          String   @default("USD") @map("cost_currency") @db.Char(3)
+  depositExpectedAmount Decimal? @map("deposit_expected_amount") @db.Decimal(12, 2)
+  depositPaidAmount     Decimal  @default(0.00) @map("deposit_paid_amount") @db.Decimal(12, 2)
+  depositReference      String?  @map("deposit_reference")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  patient            Patient             @relation(fields: [patientId], references: [id])
+  referredByAgent    Agent?              @relation(fields: [referredByAgentId], references: [id])
+  primaryDoctor      Doctor?             @relation(fields: [primaryDoctorId], references: [id])
+  primaryHospital    Hospital?           @relation(fields: [primaryHospitalId], references: [id])
+  sourceAppointment  Appointment?        @relation("SourceAppointment", fields: [appointmentId], references: [id])
+  package            TreatmentPackage?   @relation(fields: [packageId], references: [id])
+  followUps          Appointment[]       @relation("CaseFollowUps")
+  quotes             Quote[]
+  documents          CaseDocument[]
+  visas              VisaApplication[]
+  travelItinerary    TravelItinerary?
+  messages           CaseMessage[]
+  commissionInvoices CommissionInvoice[]
+  agentReferrals     AgentReferral[]
+  agentPayouts       AgentPayout[]
+
+  @@index([status, slaDueAt], name: "idx_cases_status_sla")
+  @@index([assignedCoordinatorId], name: "idx_cases_coordinator")
+  @@map("cases")
+}
+
+model Quote {
+  id         String @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  caseId     String @map("case_id") @db.Uuid
+  hospitalId String @map("hospital_id") @db.Uuid
+  doctorId   String @map("doctor_id") @db.Uuid
+
+  procedureSummary      String @map("procedure_summary")
+  estimatedHospitalDays Int    @map("estimated_hospital_days") @db.SmallInt
+  estimatedRecoveryDays Int?   @map("estimated_recovery_days") @db.SmallInt
+
+  indicativeCostMin     Decimal  @map("indicative_cost_min") @db.Decimal(12, 2)
+  indicativeCostMax     Decimal  @map("indicative_cost_max") @db.Decimal(12, 2)
+  depositRequiredAmount Decimal? @map("deposit_required_amount") @db.Decimal(12, 2)
+  currency              String   @default("USD") @db.Char(3)
+  inclusions            Json     @default("[]")
+  exclusions            Json     @default("[]")
+
+  earliestAdmissionDate     DateTime?   @map("earliest_admission_date") @db.Date
+  validUntil                DateTime?   @map("valid_until") @db.Date
+  quotePdfStorageKey        String?     @map("quote_pdf_storage_key")
+  cancellationPolicySummary String?     @map("cancellation_policy_summary")
+  depositRefundTerms        String?     @map("deposit_refund_terms")
+  status                    QuoteStatus @default(DRAFT)
+
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  acceptedAt DateTime? @map("accepted_at") @db.Timestamptz
+
+  case     Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  hospital Hospital @relation(fields: [hospitalId], references: [id])
+  doctor   Doctor   @relation(fields: [doctorId], references: [id])
+
+  @@index([caseId, status], name: "idx_quotes_case")
+  @@map("quotes")
+}
+
+model VisaApplication {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  caseId             String    @map("case_id") @db.Uuid
+  travelerType       String    @map("traveler_type")
+  travelerName       String    @map("traveler_name")
+  nationality        String    @db.Char(2)
+  passportExpiryDate DateTime? @map("passport_expiry_date") @db.Date
+
+  passportStorageKey String? @map("passport_storage_key")
+  vilStorageKey      String? @map("vil_storage_key")
+  visaPdfStorageKey  String? @map("visa_pdf_storage_key")
+
+  status            VisaStatus @default(PASSPORT_PENDING)
+  hospitalRefNumber String?    @map("hospital_ref_number")
+  visaExpiryDate    DateTime?  @map("visa_expiry_date") @db.Date
+  notes             String?
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  case Case @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([caseId], name: "idx_visa_case")
+  @@map("visa_applications")
+}
+
+model TravelItinerary {
+  id                    String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  caseId                String  @unique @map("case_id") @db.Uuid
+  assignedTravelAgentId String? @map("assigned_travel_agent_id") @db.Uuid
+
+  inboundAirline          String?   @map("inbound_airline")
+  inboundFlightNumber     String?   @map("inbound_flight_number")
+  inboundPnr              String?   @map("inbound_pnr")
+  inboundArrivalUtc       DateTime? @map("inbound_arrival_utc") @db.Timestamptz
+  arrivalAirportCode      String?   @map("arrival_airport_code") @db.Char(3)
+  inboundTicketStorageKey String?   @map("inbound_ticket_storage_key")
+
+  returnAirline          String?   @map("return_airline")
+  returnFlightNumber     String?   @map("return_flight_number")
+  returnPnr              String?   @map("return_pnr")
+  returnDepartureUtc     DateTime? @map("return_departure_utc") @db.Timestamptz
+  returnTicketStorageKey String?   @map("return_ticket_storage_key")
+
+  pickupArranged        Boolean @default(false) @map("pickup_arranged")
+  pickupDriverName      String? @map("pickup_driver_name")
+  pickupDriverPhoneE164 String? @map("pickup_driver_phone_e164")
+  pickupVehicleInfo     String? @map("pickup_vehicle_info")
+  pickupMeetingPoint    String? @map("pickup_meeting_point")
+
+  hotelName              String?   @map("hotel_name")
+  hotelAddress           String?   @map("hotel_address")
+  hotelPhoneE164         String?   @map("hotel_phone_e164")
+  hotelCheckInDate       DateTime? @map("hotel_check_in_date") @db.Date
+  hotelCheckOutDate      DateTime? @map("hotel_check_out_date") @db.Date
+  hotelVoucherStorageKey String?   @map("hotel_voucher_storage_key")
+
+  attendantCount         Int     @default(0) @map("attendant_count") @db.SmallInt
+  needsWheelchair        Boolean @default(false) @map("needs_wheelchair")
+  needsAmbulancePickup   Boolean @default(false) @map("needs_ambulance_pickup")
+  dietaryPreferences     String? @map("dietary_preferences")
+  needsTranslator        Boolean @default(false) @map("needs_translator")
+  specialAssistanceNotes String? @map("special_assistance_notes")
+
+  travelCostEstimate Decimal?     @map("travel_cost_estimate") @db.Decimal(10, 2)
+  travelCurrency     String       @default("USD") @map("travel_currency") @db.Char(3)
+  status             TravelStatus @default(PENDING_PLANNING)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  case        Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  travelAgent Agent? @relation(fields: [assignedTravelAgentId], references: [id], onDelete: SetNull)
+
+  @@index([assignedTravelAgentId, status], name: "idx_travel_agent_status")
+  @@map("travel_itineraries")
+}
+
+model CaseMessage {
+  id            String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  caseId        String? @map("case_id") @db.Uuid
+  appointmentId String? @map("appointment_id") @db.Uuid
+
+  senderRole      MessageSenderRole @map("sender_role")
+  senderUserId    String            @map("sender_user_id")
+  visibility      MessageVisibility @default(ALL_PARTICIPANTS)
+  body            String
+  attachmentDocId String?           @map("attachment_doc_id") @db.Uuid
+  isReadByPatient Boolean           @default(false) @map("is_read_by_patient")
+  createdAt       DateTime          @default(now()) @map("created_at") @db.Timestamptz
+
+  case          Case?         @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  appointment   Appointment?  @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  attachmentDoc CaseDocument? @relation(fields: [attachmentDocId], references: [id], onDelete: SetNull)
+
+  @@index([caseId, createdAt], name: "idx_case_messages_case")
+  @@index([appointmentId, createdAt], name: "idx_case_messages_appt")
+  @@map("case_messages")
+}
+
+model AdminAuditLog {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  actorUserId String   @map("actor_user_id")
+  action      String
+  entityType  String   @map("entity_type")
+  entityId    String   @map("entity_id") @db.Uuid
+  metadata    Json     @default("{}")
+  ipAddress   String?  @map("ip_address")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([entityType, entityId, createdAt(sort: Desc)], name: "idx_audit_entity")
+  @@map("admin_audit_logs")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 5. REVENUE, COMMISSIONS & PARTNER AGENTS
+// ─────────────────────────────────────────────────────────────────────────────
+
+model HospitalCommissionAgreement {
+  id             String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  hospitalId     String         @map("hospital_id") @db.Uuid
+  doctorId       String?        @map("doctor_id") @db.Uuid
+  specialty      String?
+  commissionType CommissionType @default(PERCENTAGE) @map("commission_type")
+  rateValue      Decimal        @map("rate_value") @db.Decimal(10, 2)
+  currency       String         @default("INR") @db.Char(3)
+  effectiveFrom  DateTime       @default(dbgenerated("CURRENT_DATE")) @map("effective_from") @db.Date
+  effectiveTo    DateTime?      @map("effective_to") @db.Date
+  isActive       Boolean        @default(true) @map("is_active")
+  notes          String?
+  createdAt      DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt      DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  hospital Hospital            @relation(fields: [hospitalId], references: [id], onDelete: Cascade)
+  doctor   Doctor?             @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+  invoices CommissionInvoice[]
+
+  @@index([hospitalId, doctorId, specialty], name: "idx_comm_agreements_lookup")
+  @@map("hospital_commission_agreements")
+}
+
+model CommissionInvoice {
+  id          String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  caseId      String  @map("case_id") @db.Uuid
+  hospitalId  String  @map("hospital_id") @db.Uuid
+  doctorId    String? @map("doctor_id") @db.Uuid
+  agreementId String? @map("agreement_id") @db.Uuid
+
+  hospitalBillAmount   Decimal @map("hospital_bill_amount") @db.Decimal(12, 2)
+  commissionableAmount Decimal @map("commissionable_amount") @db.Decimal(12, 2)
+  billCurrency         String  @default("INR") @map("bill_currency") @db.Char(3)
+
+  appliedCommissionType CommissionType @map("applied_commission_type")
+  appliedRateValue      Decimal        @map("applied_rate_value") @db.Decimal(10, 2)
+  commissionAmountDue   Decimal        @map("commission_amount_due") @db.Decimal(12, 2)
+  amountReceived        Decimal        @default(0.00) @map("amount_received") @db.Decimal(12, 2)
+
+  invoiceNumber          String?       @unique @map("invoice_number")
+  hospitalBillStorageKey String?       @map("hospital_bill_storage_key")
+  status                 InvoiceStatus @default(DRAFT)
+  dueDate                DateTime?     @map("due_date") @db.Date
+  paidAt                 DateTime?     @map("paid_at") @db.Timestamptz
+  paymentReference       String?       @map("payment_reference")
+  notes                  String?
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  case         Case                          @relation(fields: [caseId], references: [id])
+  hospital     Hospital                      @relation(fields: [hospitalId], references: [id])
+  doctor       Doctor?                       @relation(fields: [doctorId], references: [id])
+  agreement    HospitalCommissionAgreement?  @relation(fields: [agreementId], references: [id])
+  allocations  CommissionPaymentAllocation[]
+  agentPayouts AgentPayout[]
+
+  @@index([hospitalId, status], name: "idx_comm_invoices_hospital_status")
+  @@index([caseId], name: "idx_comm_invoices_case")
+  @@map("commission_invoices")
+}
+
+model CommissionPayment {
+  id               String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  hospitalId       String   @map("hospital_id") @db.Uuid
+  amountReceived   Decimal  @map("amount_received") @db.Decimal(12, 2)
+  currency         String   @default("INR") @db.Char(3)
+  paymentMethod    String?  @map("payment_method")
+  paymentReference String   @map("payment_reference")
+  receivedAt       DateTime @map("received_at") @db.Date
+  notes            String?
+  recordedBy       String?  @map("recorded_by")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  hospital    Hospital                      @relation(fields: [hospitalId], references: [id])
+  allocations CommissionPaymentAllocation[]
+
+  @@map("commission_payments")
+}
+
+model CommissionPaymentAllocation {
+  paymentId       String  @map("payment_id") @db.Uuid
+  invoiceId       String  @map("invoice_id") @db.Uuid
+  allocatedAmount Decimal @map("allocated_amount") @db.Decimal(12, 2)
+
+  payment CommissionPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  invoice CommissionInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@id([paymentId, invoiceId])
+  @@map("commission_payment_allocations")
+}
+
+model Agent {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  authUserId       String?   @unique @map("auth_user_id")
+  referralCode     String    @unique @map("referral_code")
+  agentType        AgentType @default(INDIVIDUAL_FACILITATOR) @map("agent_type")
+  fullName         String    @map("full_name")
+  organizationName String?   @map("organization_name")
+  email            String    @unique
+  phoneE164        String?   @map("phone_e164")
+  countryCode      String    @map("country_code") @db.Char(2)
+  city             String?
+  languagesSpoken  String[]  @default(["en"]) @map("languages_spoken")
+
+  defaultCommissionModel AgentCommissionModel @default(PCT_OF_PLATFORM_FEE) @map("default_commission_model")
+  defaultRateValue       Decimal              @map("default_rate_value") @db.Decimal(10, 2)
+  payoutCurrency         String               @default("USD") @map("payout_currency") @db.Char(3)
+  payoutDetails          Json                 @default("{}") @map("payout_details")
+
+  agreementSignedAt DateTime? @map("agreement_signed_at") @db.Timestamptz
+  isVerified        Boolean   @default(false) @map("is_verified")
+  isActive          Boolean   @default(true) @map("is_active")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  referredPatients    Patient[]
+  referredSessions    VisitorSession[]
+  referredCases       Case[]
+  referrals           AgentReferral[]
+  payouts             AgentPayout[]
+  assignedItineraries TravelItinerary[]
+
+  @@index([countryCode], name: "idx_agents_country")
+  @@map("agents")
+}
+
+model AgentReferral {
+  id                     String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  agentId                String         @map("agent_id") @db.Uuid
+  patientId              String?        @map("patient_id") @db.Uuid
+  caseId                 String?        @map("case_id") @db.Uuid
+  sourceChannel          String         @map("source_channel")
+  attributionExpiresAt   DateTime?      @map("attribution_expires_at") @db.Timestamptz
+  status                 ReferralStatus @default(SUBMITTED)
+  disqualificationReason String?        @map("disqualification_reason")
+  agentNotes             String?        @map("agent_notes")
+  createdAt              DateTime       @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt              DateTime       @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  agent   Agent    @relation(fields: [agentId], references: [id])
+  patient Patient? @relation(fields: [patientId], references: [id])
+  case    Case?    @relation(fields: [caseId], references: [id])
+
+  @@index([agentId, status], name: "idx_agent_referrals_agent")
+  @@index([patientId], name: "idx_agent_referrals_patient")
+  @@map("agent_referrals")
+}
+
+model AgentPayout {
+  id                String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  agentId           String  @map("agent_id") @db.Uuid
+  caseId            String  @map("case_id") @db.Uuid
+  hospitalInvoiceId String? @map("hospital_invoice_id") @db.Uuid
+
+  appliedModel     AgentCommissionModel @map("applied_model")
+  appliedRateValue Decimal              @map("applied_rate_value") @db.Decimal(10, 2)
+  amountDue        Decimal              @map("amount_due") @db.Decimal(12, 2)
+  currency         String               @default("USD") @db.Char(3)
+
+  status           AgentPayoutStatus @default(PENDING_HOSPITAL_RECEIPT)
+  paymentReference String?           @map("payment_reference")
+  paidAt           DateTime?         @map("paid_at") @db.Timestamptz
+  notes            String?
+  createdAt        DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  agent           Agent              @relation(fields: [agentId], references: [id])
+  case            Case               @relation(fields: [caseId], references: [id])
+  hospitalInvoice CommissionInvoice? @relation(fields: [hospitalInvoiceId], references: [id])
+
+  @@index([agentId, status], name: "idx_agent_payouts_agent_status")
+  @@map("agent_payouts")
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 6. USERS, NOTIFICATIONS & COMPLIANCE CONSENT LOG
+// ─────────────────────────────────────────────────────────────────────────────
+
+enum UserRole {
+  PATIENT
+  DOCTOR
+  HOSPITAL
+  REFERRAL_AGENT
+  TRAVEL_AGENT
+  ADMIN
+
+  @@map("user_role")
+}
+
+model User {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email        String   @unique
+  name         String
+  passwordHash String?  @map("password_hash")
+  role         UserRole @default(PATIENT)
+  entityId     String?  @map("entity_id")
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([role], name: "idx_users_role")
+  @@map("users")
+}
+
+model Notification {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  recipientUserId    String?   @map("recipient_user_id")
+  recipientEmail     String?   @map("recipient_email")
+  recipientPhoneE164 String?   @map("recipient_phone_e164")
+  channel            String
+  templateName       String    @map("template_name")
+  payloadJson        Json      @default("{}") @map("payload_json")
+  status             String    @default("QUEUED")
+  errorMessage       String?   @map("error_message")
+  sentAt             DateTime? @map("sent_at") @db.Timestamptz
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz
+
+  @@index([status, createdAt(sort: Desc)], name: "idx_notifications_status_created")
+  @@map("notifications")
+}
+
+model ConsentEvent {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  patientId   String   @map("patient_id") @db.Uuid
+  consentType String   @map("consent_type")
+  granted     Boolean
+  source      String
+  ipAddress   String?  @map("ip_address")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz
+
+  patient Patient @relation(fields: [patientId], references: [id], onDelete: Cascade)
+
+  @@index([patientId, consentType, createdAt(sort: Desc)], name: "idx_consent_events_patient")
+  @@map("consent_events")
+}

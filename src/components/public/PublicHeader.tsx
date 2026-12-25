@@ -1,0 +1,75 @@
+import { ShieldCheck } from "lucide-react";
+import { io } from "next/cache";
+import Link from "next/link";
+import { Suspense } from "react";
+import { UserMenu } from "@/components/auth/UserMenu";
+import { auth } from "@/lib/auth";
+
+async function HeaderAuthActions() {
+  await io();
+  const session = await auth();
+  if (session?.user) {
+    return (
+      <UserMenu
+        user={{
+          name: session.user.name,
+          email: session.user.email,
+          role: session.user.role,
+        }}
+        variant="header"
+        showPortalLink
+      />
+    );
+  }
+
+  return (
+    <Link
+      href="/login"
+      className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700"
+    >
+      Sign In
+    </Link>
+  );
+}
+
+export function PublicHeader() {
+  return (
+    <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/95 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
+        <Link
+          href="/"
+          className="flex shrink-0 items-center gap-2 text-slate-900"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-white shadow-sm sm:h-9 sm:w-9">
+            <ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />
+          </span>
+          <span className="whitespace-nowrap text-base font-semibold tracking-tight sm:text-lg">
+            CareMed<span className="text-teal-700">Trips</span>
+          </span>
+        </Link>
+
+        <nav className="flex min-w-0 items-center gap-2 sm:gap-6">
+          <Link
+            href="/doctors"
+            className="whitespace-nowrap text-xs font-medium text-slate-700 transition-colors hover:text-teal-700 sm:text-sm"
+          >
+            Find Doctors
+          </Link>
+          <Link
+            href="/#how-it-works"
+            className="hidden text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 sm:inline"
+          >
+            How It Works
+          </Link>
+          <Suspense
+            fallback={
+              <div className="h-9 w-20 animate-pulse rounded-lg bg-slate-100" />
+            }
+          >
+            <HeaderAuthActions />
+          </Suspense>
+        </nav>
+      </div>
+    </header>
+  );
+}
