@@ -233,7 +233,7 @@ export function HospitalPortalClient({
             >
               Public Directory
             </Link>
-            {user && <UserMenu user={user} variant="header" />}
+            {user && <UserMenu user={user} variant="header" showPortalLink />}
           </div>
         </div>
       </header>

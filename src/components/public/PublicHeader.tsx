@@ -23,12 +23,20 @@ async function HeaderAuthActions() {
   }
 
   return (
-    <Link
-      href="/login"
-      className="rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700"
-    >
-      Sign In
-    </Link>
+    <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      <Link
+        href="/portal"
+        className="shrink-0 whitespace-nowrap rounded-lg bg-teal-700 px-2.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 sm:px-3 sm:text-sm"
+      >
+        My Portal
+      </Link>
+      <Link
+        href="/login"
+        className="shrink-0 whitespace-nowrap rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 transition-colors hover:border-teal-600 hover:text-teal-700 sm:px-3.5 sm:py-2 sm:text-sm"
+      >
+        Sign In
+      </Link>
+    </div>
   );
 }
 
@@ -53,7 +61,7 @@ export function PublicHeader() {
             href="/doctors"
             className="whitespace-nowrap text-xs font-medium text-slate-700 transition-colors hover:text-teal-700 sm:text-sm"
           >
-            Find Doctors
+            <span className="hidden sm:inline">Find </span>Doctors
           </Link>
           <Link
             href="/#how-it-works"

@@ -49,6 +49,7 @@ async function GuardedHospitalProfile() {
                 role: session.user.role,
               }}
               variant="header"
+              showPortalLink
             />
           </div>
         </div>
