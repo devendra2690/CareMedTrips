@@ -46,3 +46,4 @@ next-env.d.ts
 # local dev uploads
 /.local-uploads
 /public/uploads
+.neon
