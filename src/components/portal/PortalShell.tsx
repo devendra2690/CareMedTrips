@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowLeft,
   FileText,
   Home,
   LayoutDashboard,
@@ -72,6 +73,15 @@ export function PortalShell({
           </div>
 
           <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:space-y-1 lg:p-4">
+            {user?.role === "ADMIN" && (
+              <Link
+                href="/admin/cases"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 transition-colors hover:bg-rose-100 lg:mb-2 lg:w-full"
+              >
+                <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
+                Back to Admin
+              </Link>
+            )}
             <div className="hidden pb-3 lg:block">
               <Link
                 href="/doctors"

@@ -35,6 +35,15 @@ async function GuardedHospitalProfile() {
             </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
+            {session.user.role === ADMIN && (
+              <Link
+                href="/admin/cases"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-800 hover:bg-rose-100"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Back to Admin
+              </Link>
+            )}
             <Link
               href="/hospital"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"

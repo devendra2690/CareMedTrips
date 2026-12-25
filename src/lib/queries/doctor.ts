@@ -106,8 +106,15 @@ async function resolveDoctor(opts?: {
     });
   }
 
-  return prisma.doctor.findFirst({
+  const verified = await prisma.doctor.findFirst({
     where: { isActive: true, isVerified: true },
+    orderBy: { fullName: "asc" },
+    select,
+  });
+  if (verified) return verified;
+
+  return prisma.doctor.findFirst({
+    where: { isActive: true },
     orderBy: { fullName: "asc" },
     select,
   });
