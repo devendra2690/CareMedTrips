@@ -7,6 +7,7 @@ import {
   Copy,
   KeyRound,
   Loader2,
+  Plus,
   Search,
   UserPlus,
   X,
@@ -35,14 +36,25 @@ interface AdminUserRow {
 }
 
 interface EntitiesPayload {
-  doctors: { id: string; fullName: string; primarySpecialty: string }[];
-  hospitals: { id: string; name: string; city: string }[];
+  doctors: {
+    id: string;
+    fullName: string;
+    primarySpecialty: string;
+    isVerified: boolean;
+  }[];
+  hospitals: {
+    id: string;
+    name: string;
+    city: string;
+    isVerified: boolean;
+  }[];
   agents: {
     id: string;
     fullName: string;
     organizationName: string | null;
     referralCode: string;
     agentType: string;
+    isVerified: boolean;
   }[];
 }
 
@@ -73,6 +85,90 @@ function formatDate(iso: string): string {
   }).format(new Date(iso));
 }
 
+function toggleOrderedId(list: string[], id: string): string[] {
+  return list.includes(id) ? list.filter((item) => item !== id) : [...list, id];
+}
+
+function HospitalMultiSelect({
+  hospitals,
+  selectedIds,
+  onToggle,
+}: {
+  hospitals: EntitiesPayload["hospitals"];
+  selectedIds: string[];
+  onToggle: (id: string) => void;
+}) {
+  return (
+    <div className="space-y-1.5 text-sm">
+      <div className="flex flex-wrap items-baseline justify-between gap-1">
+        <span className="font-medium text-slate-700">
+          Associated Hospitals (optional)
+        </span>
+        {selectedIds.length > 0 && (
+          <span className="text-[11px] font-medium text-teal-700">
+            {selectedIds.length} selected
+          </span>
+        )}
+      </div>
+      <p className="text-xs text-slate-500">
+        Leave unchecked for an independent doctor. The first checked hospital
+        becomes primary.
+      </p>
+      {hospitals.length === 0 ? (
+        <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-2.5 text-xs text-slate-500">
+          No hospitals available yet. You can link hospitals later from the
+          profile.
+        </p>
+      ) : (
+        <div className="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-2">
+          {hospitals.map((h) => {
+            const idx = selectedIds.indexOf(h.id);
+            const checked = idx !== -1;
+            const isPrimary = idx === 0;
+            return (
+              <label
+                key={h.id}
+                className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-xs transition-colors ${
+                  checked
+                    ? "bg-teal-50 text-teal-950 ring-1 ring-inset ring-teal-200"
+                    : "text-slate-700 hover:bg-white"
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={checked}
+                    onChange={() => onToggle(h.id)}
+                    className="h-4 w-4 shrink-0 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+                  />
+                  <span className="truncate font-medium">
+                    {h.name}{" "}
+                    <span className="font-normal text-slate-500">
+                      ({h.city})
+                    </span>
+                  </span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1">
+                  {isPrimary && (
+                    <span className="rounded-full bg-teal-700 px-2 py-0.5 text-[10px] font-semibold text-white">
+                      Primary
+                    </span>
+                  )}
+                  {!h.isVerified && (
+                    <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-800">
+                      Unverified
+                    </span>
+                  )}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AdminUsersClient({
   currentAdminId,
 }: {
@@ -89,7 +185,7 @@ export function AdminUsersClient({
   const [search, setSearch] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<{
-    type: "success" | "error";
+    type: "success" | "warning" | "error";
     text: string;
   } | null>(null);
 
@@ -99,8 +195,16 @@ export function AdminUsersClient({
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState<RoleKey>("DOCTOR");
   const [inviteEntityId, setInviteEntityId] = useState("");
+  const [inviteSpecialty, setInviteSpecialty] = useState("");
+  const [inviteHospitalIds, setInviteHospitalIds] = useState<string[]>([]);
   const [invitePassword, setInvitePassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
+
+  // Create Profile modal state (for existing unlinked users)
+  const [profileTarget, setProfileTarget] = useState<AdminUserRow | null>(null);
+  const [profileSpecialty, setProfileSpecialty] = useState("");
+  const [profileHospitalIds, setProfileHospitalIds] = useState<string[]>([]);
+  const [creatingProfile, setCreatingProfile] = useState(false);
 
   // One-time credential banner shown right after invite / password reset
   const [issuedCredentials, setIssuedCredentials] = useState<{
@@ -168,6 +272,9 @@ export function AdminUsersClient({
     e.preventDefault();
     setSubmitting(true);
     setFeedback(null);
+    const autoCreateProfile = !inviteEntityId && inviteRole !== "ADMIN";
+    const includeDoctorDetails = autoCreateProfile && inviteRole === "DOCTOR";
+
     try {
       const res = await fetch("/api/admin/users", {
         method: "POST",
@@ -177,6 +284,13 @@ export function AdminUsersClient({
           email: inviteEmail.trim().toLowerCase(),
           role: inviteRole,
           entityId: inviteEntityId || null,
+          ...(includeDoctorDetails
+            ? {
+                primarySpecialty: inviteSpecialty.trim() || undefined,
+                hospitalIds:
+                  inviteHospitalIds.length > 0 ? inviteHospitalIds : undefined,
+              }
+            : {}),
           temporaryPassword: invitePassword.trim() || undefined,
         }),
       });
@@ -184,7 +298,7 @@ export function AdminUsersClient({
         ok?: boolean;
         error?: string;
         temporaryPassword?: string;
-        user?: { email: string; role: string };
+        user?: { email: string; role: string; entityId: string | null };
       };
       if (!res.ok || !json.ok) {
         setFeedback({
@@ -198,6 +312,8 @@ export function AdminUsersClient({
       setInviteName("");
       setInviteEmail("");
       setInviteEntityId("");
+      setInviteSpecialty("");
+      setInviteHospitalIds([]);
       setInvitePassword("");
       setCopied(false);
       if (json.temporaryPassword && json.user) {
@@ -207,12 +323,75 @@ export function AdminUsersClient({
           role: json.user.role,
         });
       }
-      setFeedback({ type: "success", text: "User account created." });
+      setFeedback({
+        type: "success",
+        text: autoCreateProfile
+          ? "User account created with a new unverified profile (hidden until approved in Verifications)."
+          : "User account created.",
+      });
       await loadUsers();
     } catch {
       setFeedback({ type: "error", text: "Network error creating user." });
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const openCreateProfileModal = (user: AdminUserRow) => {
+    setProfileTarget(user);
+    setProfileSpecialty("");
+    setProfileHospitalIds([]);
+  };
+
+  const handleCreateProfileSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!profileTarget) return;
+    setCreatingProfile(true);
+    setFeedback(null);
+    const isDoctor = profileTarget.role === "DOCTOR";
+    try {
+      const res = await fetch("/api/admin/users", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: profileTarget.id,
+          createProfile: true,
+          ...(isDoctor
+            ? {
+                primarySpecialty: profileSpecialty.trim() || undefined,
+                hospitalIds:
+                  profileHospitalIds.length > 0
+                    ? profileHospitalIds
+                    : undefined,
+              }
+            : {}),
+        }),
+      });
+      const json = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        user?: { email: string; entityId: string | null };
+      };
+      if (!res.ok || !json.ok) {
+        setFeedback({
+          type: "error",
+          text: json.error ?? "Failed to create profile.",
+        });
+        return;
+      }
+      const targetEmail = profileTarget.email;
+      setProfileTarget(null);
+      setProfileSpecialty("");
+      setProfileHospitalIds([]);
+      setFeedback({
+        type: "success",
+        text: `Starter unverified profile created and linked for ${targetEmail}. Approve it in Verifications once ready.`,
+      });
+      await loadUsers();
+    } catch {
+      setFeedback({ type: "error", text: "Network error creating profile." });
+    } finally {
+      setCreatingProfile(false);
     }
   };
 
@@ -225,7 +404,11 @@ export function AdminUsersClient({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ userId: user.id, isActive: !user.isActive }),
       });
-      const json = (await res.json()) as { ok?: boolean; error?: string };
+      const json = (await res.json()) as {
+        ok?: boolean;
+        error?: string;
+        user?: { isActive: boolean };
+      };
       if (!res.ok || !json.ok) {
         setFeedback({
           type: "error",
@@ -233,9 +416,10 @@ export function AdminUsersClient({
         });
         return;
       }
+      const nextIsActive = json.user?.isActive ?? !user.isActive;
       setFeedback({
-        type: "success",
-        text: `${user.email} is now ${!user.isActive ? "active" : "disabled"}.`,
+        type: nextIsActive ? "success" : "warning",
+        text: `${user.email} is now ${nextIsActive ? "active" : "disabled"}.`,
       });
       await loadUsers();
     } catch {
@@ -295,19 +479,19 @@ export function AdminUsersClient({
     if (inviteRole === "DOCTOR") {
       return entities.doctors.map((d) => ({
         id: d.id,
-        label: `${d.fullName} — ${d.primarySpecialty}`,
+        label: `${d.fullName} — ${d.primarySpecialty}${d.isVerified ? "" : " · Unverified"}`,
       }));
     }
     if (inviteRole === "HOSPITAL") {
       return entities.hospitals.map((h) => ({
         id: h.id,
-        label: `${h.name} (${h.city})`,
+        label: `${h.name} (${h.city})${h.isVerified ? "" : " · Unverified"}`,
       }));
     }
     if (inviteRole === "REFERRAL_AGENT" || inviteRole === "TRAVEL_AGENT") {
       return entities.agents.map((a) => ({
         id: a.id,
-        label: `${a.organizationName ?? a.fullName} — ${a.referralCode}`,
+        label: `${a.organizationName ?? a.fullName} — ${a.referralCode}${a.isVerified ? "" : " · Unverified"}`,
       }));
     }
     return [];
@@ -326,7 +510,9 @@ export function AdminUsersClient({
           className={`flex items-start gap-2 rounded-xl border px-4 py-3 text-sm ${
             feedback.type === "success"
               ? "border-emerald-200 bg-emerald-50 text-emerald-900"
-              : "border-rose-200 bg-rose-50 text-rose-800"
+              : feedback.type === "warning"
+                ? "border-amber-200 bg-amber-50 text-amber-900"
+                : "border-rose-200 bg-rose-50 text-rose-800"
           }`}
         >
           {feedback.type === "success" ? (
@@ -428,7 +614,7 @@ export function AdminUsersClient({
 
       {/* Users Table */}
       <section className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <table className="w-full min-w-[760px] text-left text-sm">
+        <table className="w-full min-w-[820px] text-left text-sm">
           <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
             <tr>
               <th className="px-4 py-3">User</th>
@@ -484,7 +670,18 @@ export function AdminUsersClient({
                       {formatDate(u.createdAt)}
                     </td>
                     <td className="px-4 py-3">
-                      <div className="flex items-center justify-end gap-2">
+                      <div className="flex flex-wrap items-center justify-end gap-2">
+                        {!u.entityId && u.role !== "ADMIN" && (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => openCreateProfileModal(u)}
+                            className="inline-flex items-center gap-1 rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100 disabled:opacity-50"
+                          >
+                            <Plus className="h-3 w-3" />
+                            Create Profile
+                          </button>
+                        )}
                         <button
                           type="button"
                           disabled={isBusy}
@@ -577,6 +774,8 @@ export function AdminUsersClient({
                   onChange={(e) => {
                     setInviteRole(e.target.value as RoleKey);
                     setInviteEntityId("");
+                    setInviteSpecialty("");
+                    setInviteHospitalIds([]);
                   }}
                   className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 focus:border-teal-600 focus:bg-white focus:outline-none"
                 >
@@ -592,14 +791,16 @@ export function AdminUsersClient({
               {entityChoices.length > 0 && (
                 <label className="block text-sm">
                   <span className="font-medium text-slate-700">
-                    Link to Record (optional)
+                    Link to Existing Record (optional)
                   </span>
                   <select
                     value={inviteEntityId}
                     onChange={(e) => setInviteEntityId(e.target.value)}
                     className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 focus:border-teal-600 focus:bg-white focus:outline-none"
                   >
-                    <option value="">Select later / none</option>
+                    <option value="">
+                      Create new unverified profile automatically
+                    </option>
                     {entityChoices.map((choice) => (
                       <option key={choice.id} value={choice.id}>
                         {choice.label}
@@ -608,6 +809,44 @@ export function AdminUsersClient({
                   </select>
                 </label>
               )}
+
+              {inviteRole === "DOCTOR" && !inviteEntityId && (
+                <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                  <p className="text-xs font-medium text-slate-600">
+                    A starter unverified doctor profile will be created so they
+                    can log in and complete it while staying hidden until
+                    approved.
+                  </p>
+                  <label className="block text-sm">
+                    <span className="font-medium text-slate-700">
+                      Primary Specialty (optional)
+                    </span>
+                    <input
+                      type="text"
+                      value={inviteSpecialty}
+                      onChange={(e) => setInviteSpecialty(e.target.value)}
+                      placeholder="e.g. Orthopedics, Cardiology"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-teal-600 focus:outline-none"
+                    />
+                  </label>
+                  <HospitalMultiSelect
+                    hospitals={entities.hospitals}
+                    selectedIds={inviteHospitalIds}
+                    onToggle={(id) =>
+                      setInviteHospitalIds((prev) => toggleOrderedId(prev, id))
+                    }
+                  />
+                </div>
+              )}
+
+              {inviteRole !== "ADMIN" &&
+                inviteRole !== "DOCTOR" &&
+                !inviteEntityId && (
+                  <p className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                    A starter unverified profile will be created automatically
+                    and linked to this login.
+                  </p>
+                )}
 
               <label className="block text-sm">
                 <span className="font-medium text-slate-700">
@@ -638,6 +877,99 @@ export function AdminUsersClient({
                 >
                   {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   Create Account
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+      {/* Create Profile Modal (for existing unlinked users) */}
+      {profileTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4"
+          onClick={() => setProfileTarget(null)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-xl sm:p-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-lg font-semibold text-slate-900">
+                Create Starter Profile
+              </h2>
+              <button
+                type="button"
+                onClick={() => setProfileTarget(null)}
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+              <span className="font-semibold text-slate-900">
+                {profileTarget.name}
+              </span>
+              <span className="truncate">{profileTarget.email}</span>
+              <span
+                className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${ROLE_STYLES[profileTarget.role]}`}
+              >
+                {profileTarget.role.replaceAll("_", " ")}
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">
+              Creates a linked record with{" "}
+              <span className="font-medium text-slate-700">
+                isVerified = false
+              </span>{" "}
+              so they can sign in and edit their profile while staying hidden
+              until approved in Verifications.
+            </p>
+
+            <form
+              onSubmit={handleCreateProfileSubmit}
+              className="mt-5 space-y-4"
+            >
+              {profileTarget.role === "DOCTOR" && (
+                <>
+                  <label className="block text-sm">
+                    <span className="font-medium text-slate-700">
+                      Primary Specialty (optional)
+                    </span>
+                    <input
+                      type="text"
+                      value={profileSpecialty}
+                      onChange={(e) => setProfileSpecialty(e.target.value)}
+                      placeholder="e.g. Orthopedics, Cardiology"
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 focus:border-teal-600 focus:bg-white focus:outline-none"
+                    />
+                  </label>
+                  <HospitalMultiSelect
+                    hospitals={entities.hospitals}
+                    selectedIds={profileHospitalIds}
+                    onToggle={(id) =>
+                      setProfileHospitalIds((prev) => toggleOrderedId(prev, id))
+                    }
+                  />
+                </>
+              )}
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setProfileTarget(null)}
+                  className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={creatingProfile}
+                  className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800 disabled:opacity-60"
+                >
+                  {creatingProfile && (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  )}
+                  Create & Link Profile
                 </button>
               </div>
             </form>
