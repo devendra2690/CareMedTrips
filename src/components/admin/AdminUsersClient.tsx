@@ -570,8 +570,8 @@ export function AdminUsersClient({
       )}
 
       {/* Toolbar */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1">
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1">
           {ROLE_FILTERS.map((role) => {
             const active = roleFilter === role;
             return (
@@ -591,8 +591,8 @@ export function AdminUsersClient({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative min-w-0 flex-1 sm:w-56 sm:flex-none">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative min-w-0 flex-1 sm:max-w-sm">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <input
               type="text"

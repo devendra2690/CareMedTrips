@@ -495,8 +495,8 @@ export function DocumentVaultClient() {
       )}
 
       {/* Stage Tabs */}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1">
           {STAGES.map((stage) => {
             const active = activeStage === stage.key;
             const count = data.stageCounts[stage.key] ?? 0;

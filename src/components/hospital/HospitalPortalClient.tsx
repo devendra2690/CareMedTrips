@@ -277,7 +277,7 @@ export function HospitalPortalClient({
         )}
 
         {/* Tabs */}
-        <div className="flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1">
+        <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1">
           {[
             {
               key: "CASES" as TabKey,
