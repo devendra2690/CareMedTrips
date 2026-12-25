@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PageLoader } from "@/components/ui/PageLoader";
+import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
 
 type RoleKey =
   | "PATIENT"
@@ -821,13 +822,20 @@ export function AdminUsersClient({
                     <span className="font-medium text-slate-700">
                       Primary Specialty (optional)
                     </span>
-                    <input
-                      type="text"
+                    <select
                       value={inviteSpecialty}
                       onChange={(e) => setInviteSpecialty(e.target.value)}
-                      placeholder="e.g. Orthopedics, Cardiology"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 focus:border-teal-600 focus:outline-none"
-                    />
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-teal-600 focus:outline-none"
+                    >
+                      <option value="">
+                        General Medicine (default)
+                      </option>
+                      {MEDICAL_SPECIALTIES.map((spec) => (
+                        <option key={spec} value={spec}>
+                          {spec}
+                        </option>
+                      ))}
+                    </select>
                   </label>
                   <HospitalMultiSelect
                     hospitals={entities.hospitals}
@@ -935,13 +943,20 @@ export function AdminUsersClient({
                     <span className="font-medium text-slate-700">
                       Primary Specialty (optional)
                     </span>
-                    <input
-                      type="text"
+                    <select
                       value={profileSpecialty}
                       onChange={(e) => setProfileSpecialty(e.target.value)}
-                      placeholder="e.g. Orthopedics, Cardiology"
-                      className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 focus:border-teal-600 focus:bg-white focus:outline-none"
-                    />
+                      className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
+                    >
+                      <option value="">
+                        General Medicine (default)
+                      </option>
+                      {MEDICAL_SPECIALTIES.map((spec) => (
+                        <option key={spec} value={spec}>
+                          {spec}
+                        </option>
+                      ))}
+                    </select>
                   </label>
                   <HospitalMultiSelect
                     hospitals={entities.hospitals}

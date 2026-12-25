@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
 import { LanguagePicker } from "@/components/ui/LanguagePicker";
 import { resolveMediaUrl } from "@/lib/media-url";
+import { getSpecialtyOptions } from "@/lib/specialties";
 import { PageLoader } from "@/components/ui/PageLoader";
 
 const LINK_CATEGORIES = [
@@ -394,13 +395,21 @@ export function DoctorProfileClient() {
           </label>
           <label className="block min-w-0 text-sm">
             <span className="font-medium text-slate-700">Primary Specialty</span>
-            <input
-              type="text"
+            <select
               required
               value={primarySpecialty}
               onChange={(e) => setPrimarySpecialty(e.target.value)}
               className="mt-1 w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none"
-            />
+            >
+              <option value="" disabled>
+                Select specialty…
+              </option>
+              {getSpecialtyOptions(primarySpecialty).map((spec) => (
+                <option key={spec} value={spec}>
+                  {spec}
+                </option>
+              ))}
+            </select>
           </label>
           <label className="block min-w-0 text-sm sm:col-span-2">
             <span className="font-medium text-slate-700">

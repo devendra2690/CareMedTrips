@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ADMIN, DOCTOR, requireApiRole } from "@/lib/auth-guard";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseUnavailableError } from "@/lib/queries/portal";
+import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
 
 const querySchema = z.object({
   doctorId: z.uuid().optional(),
@@ -26,7 +27,7 @@ const patchSchema = z.object({
   doctorId: z.uuid().optional(),
   title: z.string().trim().max(120).nullable().optional(),
   bio: z.string().trim().max(4000).nullable().optional(),
-  primarySpecialty: z.string().trim().min(2).max(120),
+  primarySpecialty: z.enum(MEDICAL_SPECIALTIES),
   subSpecialties: z.array(z.string().trim().min(1).max(80)).max(20),
   languagesSpoken: z.array(z.string().trim().min(2).max(16)).max(20),
   consultationFeeUsd: z.number().min(0).max(10000).nullable().optional(),

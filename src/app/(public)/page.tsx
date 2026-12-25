@@ -8,6 +8,7 @@ import {
   Video,
 } from "lucide-react";
 import Link from "next/link";
+import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
 
 const TRUST_PILLARS = [
   {
@@ -93,11 +94,14 @@ export default function HomePage() {
               <select
                 name="specialty"
                 defaultValue=""
-                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none sm:w-44"
+                className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm text-slate-800 focus:border-teal-600 focus:outline-none sm:w-52"
               >
                 <option value="">All specialties</option>
-                <option value="Orthopedics">Orthopedics</option>
-                <option value="Cardiac Surgery">Cardiac Surgery</option>
+                {MEDICAL_SPECIALTIES.map((spec) => (
+                  <option key={spec} value={spec}>
+                    {spec}
+                  </option>
+                ))}
               </select>
               <button
                 type="submit"

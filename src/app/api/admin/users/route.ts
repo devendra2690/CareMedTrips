@@ -7,13 +7,14 @@ import { ADMIN, requireApiRole } from "@/lib/auth-guard";
 import { sendNotification } from "@/lib/notifications";
 import { prisma } from "@/lib/prisma";
 import { isDatabaseUnavailableError } from "@/lib/queries/portal";
+import { DEFAULT_SPECIALTY, MEDICAL_SPECIALTIES } from "@/lib/specialties";
 
 const createUserSchema = z.object({
   email: z.email("Enter a valid email").transform((v) => v.trim().toLowerCase()),
   name: z.string().trim().min(2, "Enter a display name").max(120),
   role: z.nativeEnum(UserRole),
   entityId: z.uuid().nullable().optional(),
-  primarySpecialty: z.string().trim().max(120).optional(),
+  primarySpecialty: z.enum(MEDICAL_SPECIALTIES).optional(),
   hospitalIds: z.array(z.uuid()).max(20).optional(),
   temporaryPassword: z
     .string()
@@ -28,7 +29,7 @@ const patchUserSchema = z.object({
   isActive: z.boolean().optional(),
   resetPassword: z.boolean().optional(),
   createProfile: z.boolean().optional(),
-  primarySpecialty: z.string().trim().max(120).optional(),
+  primarySpecialty: z.enum(MEDICAL_SPECIALTIES).optional(),
   hospitalIds: z.array(z.uuid()).max(20).optional(),
 });
 
@@ -75,7 +76,7 @@ async function createStarterEntityForUser(
         authUserId: params.userId,
         slug: makeUniqueSlug(params.name),
         fullName: params.name,
-        primarySpecialty: params.primarySpecialty?.trim() || "General Medicine",
+        primarySpecialty: params.primarySpecialty || DEFAULT_SPECIALTY,
         isVerified: false,
         isActive: true,
       },

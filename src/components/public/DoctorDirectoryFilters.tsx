@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { formatLanguage } from "@/components/public/format";
 import { trackSearchEvent } from "@/components/tracking/TrackEvent";
+import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
 
 interface DoctorDirectoryFiltersProps {
   specialties: string[];
@@ -13,7 +14,7 @@ interface DoctorDirectoryFiltersProps {
   resultCount: number;
 }
 
-const DEFAULT_SPECIALTIES = ["Orthopedics", "Cardiac Surgery"];
+const DEFAULT_SPECIALTIES: string[] = [...MEDICAL_SPECIALTIES];
 const DEFAULT_CITIES = ["Mumbai", "Chennai"];
 const DEFAULT_LANGUAGES = ["en", "hi", "ta", "mr", "gu"];
 
