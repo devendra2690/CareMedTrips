@@ -272,9 +272,9 @@ export function DoctorPortalClient({
         </div>
       )}
 
-      {/* Tabs + Search */}
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex gap-1.5 overflow-x-auto rounded-xl border border-slate-200 bg-white p-1">
+      {/* Tabs */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-200 bg-white p-1">
           {TABS.map((tab) => {
             const active = activeTab === tab.key;
             return (
@@ -301,15 +301,27 @@ export function DoctorPortalClient({
           })}
         </div>
 
-        <div className="relative w-full lg:w-64">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter patient, email, country…"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
-          />
+        {/* Search bar on its own row so tabs never clip */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="relative w-full sm:max-w-md">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter by patient name, email, or country…"
+              className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-teal-600 focus:outline-none"
+            />
+          </div>
+          {normalizedSearch && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="text-xs font-medium text-slate-500 hover:text-teal-700"
+            >
+              Clear filter
+            </button>
+          )}
         </div>
       </div>
 
