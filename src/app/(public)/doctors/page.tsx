@@ -14,6 +14,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
 import { DoctorDirectoryFilters } from "@/components/public/DoctorDirectoryFilters";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { DoctorsDirectorySkeleton } from "@/components/ui/PageLoader";
 import {
   formatLanguage,
@@ -256,8 +257,36 @@ export default function DoctorsPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const baseUrl = (process.env.APP_URL || "https://caremedtrips.com").replace(
+    /\/$/,
+    "",
+  );
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Verified Specialists & Surgeons Directory",
+    url: `${baseUrl}/doctors`,
+    description:
+      "Browse verified Indian specialists by specialty, city, language, JCI/NABH accreditation, audited surgical volume, and transparent USD package range.",
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: `${baseUrl}/` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Doctors",
+        item: `${baseUrl}/doctors`,
+      },
+    ],
+  };
+
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <JsonLd data={collectionJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <div className="mb-8 max-w-3xl">
         <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
           Verified Specialist Directory

@@ -56,7 +56,7 @@ export function PublicHeader() {
           </span>
         </Link>
 
-        <nav className="flex min-w-0 items-center gap-2 sm:gap-6">
+        <nav className="flex min-w-0 items-center gap-2 sm:gap-5">
           <Link
             href="/doctors"
             className="whitespace-nowrap text-xs font-medium text-slate-700 transition-colors hover:text-teal-700 sm:text-sm"
@@ -64,8 +64,20 @@ export function PublicHeader() {
             <span className="hidden sm:inline">Find </span>Doctors
           </Link>
           <Link
+            href="/treatments"
+            className="hidden whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 md:inline"
+          >
+            Treatments
+          </Link>
+          <Link
+            href="/faq"
+            className="hidden whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 md:inline"
+          >
+            FAQ
+          </Link>
+          <Link
             href="/#how-it-works"
-            className="hidden text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 sm:inline"
+            className="hidden whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 lg:inline"
           >
             How It Works
           </Link>

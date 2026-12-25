@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PublicHeader } from "@/components/public/PublicHeader";
 
 export default function PublicLayout({
@@ -11,10 +12,31 @@ export default function PublicLayout({
       <div className="flex-1">{children}</div>
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p className="font-medium text-slate-700">
-            CareMedTrips — Verified International Care Coordination
-          </p>
-          <p>Direct hospital payments. NMC &amp; JCI/NABH verified partners.</p>
+          <div>
+            <p className="font-medium text-slate-700">
+              CareMedTrips — Verified International Care Coordination
+            </p>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Direct hospital payments. NMC &amp; JCI/NABH verified partners.
+            </p>
+          </div>
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600"
+          >
+            <Link href="/doctors" className="hover:text-teal-700">
+              Doctors
+            </Link>
+            <Link href="/treatments" className="hover:text-teal-700">
+              Treatments &amp; Costs
+            </Link>
+            <Link href="/faq" className="hover:text-teal-700">
+              FAQ
+            </Link>
+            <a href="/llms.txt" className="hover:text-teal-700">
+              llms.txt
+            </a>
+          </nav>
         </div>
       </footer>
     </div>

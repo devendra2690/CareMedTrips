@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
+import { TREATMENT_GUIDES } from "@/lib/treatments";
 
 const TRUST_PILLARS = [
   {
@@ -245,6 +246,51 @@ export default function HomePage() {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Popular Treatment Cost Guides */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
+              Transparent Cost Guides
+            </p>
+            <h2 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
+              Popular treatments &amp; indicative USD ranges
+            </h2>
+          </div>
+          <Link
+            href="/treatments"
+            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
+          >
+            Compare all procedures
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {TREATMENT_GUIDES.map((t) => (
+            <Link
+              key={t.slug}
+              href={`/treatments/${t.slug}`}
+              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-teal-300 hover:shadow-md"
+            >
+              <p className="text-xs font-semibold text-teal-700">
+                {t.specialty}
+              </p>
+              <h3 className="mt-1 text-base font-semibold text-slate-900 group-hover:text-teal-800">
+                {t.shortTitle} in India
+              </h3>
+              <p className="mt-2 text-lg font-bold text-slate-900">
+                {t.priceRangeUsd}{" "}
+                <span className="text-xs font-medium text-slate-500">USD</span>
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                Stay: {t.hospitalStayDays} · Trip: {t.totalTripDays}
+              </p>
+            </Link>
+          ))}
         </div>
       </section>
 
