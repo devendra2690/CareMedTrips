@@ -7,6 +7,7 @@ import {
   TRAVEL_AGENT,
   requireRole,
 } from "@/lib/auth-guard";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 export const metadata: Metadata = {
   title: "Partner Profile",
@@ -39,7 +40,7 @@ export default function AgentProfilePage() {
 
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+          <PageLoader />
         }
       >
         <GuardedAgentProfile />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { HospitalProfileClient } from "@/components/hospital/HospitalProfileClient";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { ADMIN, HOSPITAL, requireRole } from "@/lib/auth-guard";
 
 export const metadata: Metadata = {
@@ -64,8 +65,10 @@ export default function HospitalProfilePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8 text-sm text-slate-500">
-          Loading hospital profile…
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+          <div className="w-full max-w-md">
+            <PageLoader label="Loading hospital profile…" />
+          </div>
         </div>
       }
     >

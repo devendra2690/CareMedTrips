@@ -14,6 +14,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
 import { DoctorDirectoryFilters } from "@/components/public/DoctorDirectoryFilters";
+import { DoctorsDirectorySkeleton } from "@/components/ui/PageLoader";
 import {
   formatLanguage,
   formatUsd,
@@ -250,22 +251,6 @@ async function DoctorsDirectoryContent({
   );
 }
 
-function DirectorySkeleton() {
-  return (
-    <div className="space-y-6">
-      <div className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white" />
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {[1, 2, 3].map((i) => (
-          <div
-            key={i}
-            className="h-80 animate-pulse rounded-2xl border border-slate-200 bg-white"
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export default function DoctorsPage({
   searchParams,
 }: {
@@ -286,7 +271,7 @@ export default function DoctorsPage({
         </p>
       </div>
 
-      <Suspense fallback={<DirectorySkeleton />}>
+      <Suspense fallback={<DoctorsDirectorySkeleton />}>
         <DoctorsDirectoryContent searchParams={searchParams} />
       </Suspense>
     </main>

@@ -4,6 +4,7 @@ import { AlertCircle, CheckCircle2, Loader2, Save } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { CountrySelect } from "@/components/ui/CountrySelect";
 import { getTimezoneOptions } from "@/lib/locale-options";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 interface PatientProfile {
   id: string;
@@ -118,7 +119,7 @@ export function PatientProfileClient() {
 
   if (loading) {
     return (
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <PageLoader />
     );
   }
 

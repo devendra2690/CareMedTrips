@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { DoctorAvailabilityClient } from "@/components/doctor/DoctorAvailabilityClient";
 import { ADMIN, DOCTOR, requireRole } from "@/lib/auth-guard";
 import { getDoctorAvailabilityData } from "@/lib/queries/doctor";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 function singleParam(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -59,7 +60,7 @@ export default function DoctorAvailabilityPage({
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <DoctorAvailabilityContent searchParams={searchParams} />

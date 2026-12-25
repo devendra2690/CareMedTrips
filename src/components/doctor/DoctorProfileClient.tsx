@@ -14,6 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
 import { LanguagePicker } from "@/components/ui/LanguagePicker";
 import { resolveMediaUrl } from "@/lib/media-url";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 const LINK_CATEGORIES = [
   "WEBSITE",
@@ -265,7 +266,7 @@ export function DoctorProfileClient() {
 
   if (loading) {
     return (
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <PageLoader />
     );
   }
 

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import { PortalShell } from "@/components/portal/PortalShell";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { auth } from "@/lib/auth";
 
 export const metadata: Metadata = {
@@ -33,8 +34,10 @@ export default function PortalLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8 text-sm text-slate-500">
-          Loading patient portal…
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+          <div className="w-full max-w-md">
+            <PageLoader label="Loading patient portal…" />
+          </div>
         </div>
       }
     >

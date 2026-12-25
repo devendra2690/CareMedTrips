@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { AdminCasesClient } from "@/components/admin/AdminCasesClient";
 import { getAdminCasesData } from "@/lib/queries/admin";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 async function AdminCasesContent() {
   await connection();
@@ -31,7 +32,7 @@ export default function AdminCasesPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <AdminCasesContent />

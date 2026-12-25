@@ -35,6 +35,7 @@ import {
   formatUsd,
 } from "@/components/public/format";
 import { TrackProfileView } from "@/components/tracking/TrackEvent";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { getDoctorDossierBySlug } from "@/lib/queries/public";
 
 export async function generateMetadata({
@@ -736,15 +737,7 @@ async function DoctorDossierContent({
 }
 
 function DossierSkeleton() {
-  return (
-    <div className="space-y-6">
-      <div className="h-56 animate-pulse rounded-3xl border border-slate-200 bg-white" />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white lg:col-span-2" />
-        <div className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-white" />
-      </div>
-    </div>
-  );
+  return <PageLoader label="Loading surgeon dossier…" minHeight="min-h-[380px]" />;
 }
 
 export default function DoctorDossierPage({

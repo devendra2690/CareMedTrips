@@ -3,6 +3,7 @@
 import { AlertCircle, CheckCircle2, Loader2, Lock, Save } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CountrySelect } from "@/components/ui/CountrySelect";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 interface AgentProfile {
   id: string;
@@ -123,7 +124,7 @@ export function AgentProfileClient() {
 
   if (loading) {
     return (
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <PageLoader />
     );
   }
 

@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { TravelPortalClient } from "@/components/agent/TravelPortalClient";
 import { ADMIN, TRAVEL_AGENT, requireRole } from "@/lib/auth-guard";
 import { getTravelPartnerData } from "@/lib/queries/agent";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 function singleParam(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -60,7 +61,7 @@ export default function TravelPartnerPage({
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <TravelPortalContent searchParams={searchParams} />

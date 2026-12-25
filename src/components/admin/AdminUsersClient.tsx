@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 type RoleKey =
   | "PATIENT"
@@ -314,7 +315,7 @@ export function AdminUsersClient({
 
   if (loading) {
     return (
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <PageLoader />
     );
   }
 

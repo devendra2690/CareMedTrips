@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { LanguagePicker } from "@/components/ui/LanguagePicker";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 const CONTACT_ROLES = [
   "INTL_DESK",
@@ -217,7 +218,7 @@ export function HospitalProfileClient() {
 
   if (loading) {
     return (
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <PageLoader />
     );
   }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { ADMIN, requireRole } from "@/lib/auth-guard";
 
 export const metadata: Metadata = {
@@ -34,8 +35,10 @@ export default function AdminLayout({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8 text-sm text-slate-500">
-          Loading admin console…
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+          <div className="w-full max-w-md">
+            <PageLoader label="Loading admin console…" />
+          </div>
         </div>
       }
     >

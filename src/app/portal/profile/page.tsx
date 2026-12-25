@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PatientProfileClient } from "@/components/portal/PatientProfileClient";
 import { ADMIN, PATIENT, requireRole } from "@/lib/auth-guard";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 export const metadata: Metadata = {
   title: "My Profile",
@@ -31,7 +32,7 @@ export default function PatientProfilePage() {
 
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+          <PageLoader />
         }
       >
         <GuardedPatientProfile />

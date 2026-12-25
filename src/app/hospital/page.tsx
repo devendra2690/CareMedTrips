@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Database } from "lucide-react";
 import { Suspense } from "react";
 import { HospitalPortalClient } from "@/components/hospital/HospitalPortalClient";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { ADMIN, HOSPITAL, requireRole } from "@/lib/auth-guard";
 import { getHospitalPortalData } from "@/lib/queries/hospital";
 
@@ -78,8 +79,10 @@ export default function HospitalPortalPage({
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-slate-50 p-8 text-sm text-slate-500">
-          Loading hospital portal…
+        <div className="flex min-h-screen items-center justify-center bg-slate-50 p-6">
+          <div className="w-full max-w-md">
+            <PageLoader label="Loading hospital portal…" />
+          </div>
         </div>
       }
     >

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AdminProfileClient } from "@/components/admin/AdminProfileClient";
 import { ADMIN, requireRole } from "@/lib/auth-guard";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 export const metadata: Metadata = {
   title: "Admin Profile",
@@ -30,7 +31,7 @@ export default function AdminProfilePage() {
 
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+          <PageLoader />
         }
       >
         <GuardedAdminProfile />

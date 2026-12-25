@@ -24,6 +24,7 @@ import { PortalCaseActionsClient } from "@/components/portal/PortalCaseActionsCl
 import { PortalFollowUpAndReviewClient } from "@/components/portal/PortalFollowUpAndReviewClient";
 import { ADMIN, PATIENT, requireRole } from "@/lib/auth-guard";
 import { getPortalDashboardData } from "@/lib/queries/portal";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 const CASE_TIMELINE: { key: string; label: string }[] = [
   { key: "INTAKE_PENDING", label: "Intake" },
@@ -810,7 +811,7 @@ export default function PatientPortalPage({
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <PortalDashboardContent searchParams={searchParams} />

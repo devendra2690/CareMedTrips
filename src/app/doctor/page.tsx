@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { DoctorPortalClient } from "@/components/doctor/DoctorPortalClient";
 import { ADMIN, DOCTOR, requireRole } from "@/lib/auth-guard";
 import { getDoctorPortalData } from "@/lib/queries/doctor";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 function singleParam(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
@@ -61,7 +62,7 @@ export default function DoctorPortalPage({
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <DoctorPortalContent searchParams={searchParams} />

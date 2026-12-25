@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { PreferencesFormClient } from "@/components/portal/PreferencesFormClient";
 import { ADMIN, PATIENT, requireRole } from "@/lib/auth-guard";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 async function GuardedPreferences() {
   await requireRole([PATIENT, ADMIN], { nextPath: "/portal/preferences" });
@@ -25,7 +26,7 @@ export default function PatientPreferencesPage() {
 
       <Suspense
         fallback={
-          <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+          <PageLoader />
         }
       >
         <GuardedPreferences />

@@ -2,6 +2,7 @@
 
 import { AlertCircle, CheckCircle2, Loader2, Save } from "lucide-react";
 import { useEffect, useState } from "react";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 interface AdminProfile {
   id: string;
@@ -110,7 +111,7 @@ export function AdminProfileClient() {
 
   if (loading) {
     return (
-      <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+      <PageLoader />
     );
   }
 

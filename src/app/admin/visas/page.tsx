@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { AdminVisasClient } from "@/components/admin/AdminVisasClient";
 import { getAdminVisasData } from "@/lib/queries/admin";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 async function AdminVisasContent() {
   await connection();
@@ -32,7 +33,7 @@ export default function AdminVisasPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <AdminVisasContent />

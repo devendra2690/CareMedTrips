@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { AdminAuditClient } from "@/components/admin/AdminAuditClient";
 import { getAdminAuditLogsData } from "@/lib/queries/admin";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 async function AdminAuditContent() {
   await connection();
@@ -31,7 +32,7 @@ export default function AdminAuditPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <AdminAuditContent />

@@ -3,6 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { AdminVerificationsClient } from "@/components/admin/AdminVerificationsClient";
 import { getAdminVerificationsData } from "@/lib/queries/admin";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 async function AdminVerificationsContent() {
   await connection();
@@ -31,7 +32,7 @@ export default function AdminVerificationsPage() {
   return (
     <Suspense
       fallback={
-        <div className="h-64 animate-pulse rounded-2xl border border-slate-200 bg-white" />
+        <PageLoader />
       }
     >
       <AdminVerificationsContent />

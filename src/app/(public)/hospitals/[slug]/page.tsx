@@ -25,6 +25,7 @@ import {
   getInitials,
 } from "@/components/public/format";
 import { TrackProfileView } from "@/components/tracking/TrackEvent";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { getHospitalProfileBySlug } from "@/lib/queries/public";
 
 export async function generateMetadata({
@@ -414,19 +415,7 @@ async function HospitalProfileContent({
 }
 
 function HospitalSkeleton() {
-  return (
-    <div className="space-y-6">
-      <div className="h-52 animate-pulse rounded-3xl border border-slate-200 bg-white" />
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-        {[1, 2, 3, 4, 5].map((i) => (
-          <div
-            key={i}
-            className="h-28 animate-pulse rounded-2xl border border-slate-200 bg-white"
-          />
-        ))}
-      </div>
-    </div>
-  );
+  return <PageLoader label="Loading hospital profile…" minHeight="min-h-[380px]" />;
 }
 
 export default function HospitalProfilePage({
