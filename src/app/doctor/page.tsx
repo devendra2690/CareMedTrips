@@ -1,4 +1,5 @@
 import { Database } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 import { DoctorPortalClient } from "@/components/doctor/DoctorPortalClient";
 import { ADMIN, DOCTOR, requireRole } from "@/lib/auth-guard";
@@ -46,7 +47,18 @@ async function DoctorPortalContent({
   if (!data.doctor) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
-        No verified doctor found. Run the seed script first.
+        <p>
+          No verified doctors are available to preview yet. Unverified doctors
+          stay hidden until approved.
+        </p>
+        {isAdmin && (
+          <Link
+            href="/admin/verifications"
+            className="mt-4 inline-flex items-center rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+          >
+            Go to Verifications
+          </Link>
+        )}
       </div>
     );
   }

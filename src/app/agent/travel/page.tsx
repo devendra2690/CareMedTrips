@@ -1,4 +1,5 @@
 import { Database } from "lucide-react";
+import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { TravelPortalClient } from "@/components/agent/TravelPortalClient";
@@ -45,7 +46,18 @@ async function TravelPortalContent({
   if (!data.agent) {
     return (
       <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-600">
-        No active travel partner found. Run the seed script first.
+        <p>
+          No verified travel partners are available to preview yet. Unverified
+          partners stay hidden until approved.
+        </p>
+        {session.user.role === ADMIN && (
+          <Link
+            href="/admin/verifications"
+            className="mt-4 inline-flex items-center rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+          >
+            Go to Verifications
+          </Link>
+        )}
       </div>
     );
   }

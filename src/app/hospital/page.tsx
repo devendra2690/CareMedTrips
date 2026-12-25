@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Database } from "lucide-react";
+import Link from "next/link";
 import { Suspense } from "react";
 import { HospitalPortalClient } from "@/components/hospital/HospitalPortalClient";
 import { PageLoader } from "@/components/ui/PageLoader";
@@ -53,7 +54,20 @@ async function HospitalPortalContent({
   if (!data.hospital) {
     return (
       <div className="min-h-screen bg-slate-50 p-10 text-center text-sm text-slate-600">
-        No verified hospital found. Run the seed script first.
+        <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8">
+          <p>
+            No verified hospitals are available to preview yet. Unverified
+            hospitals stay hidden until approved.
+          </p>
+          {isAdmin && (
+            <Link
+              href="/admin/verifications"
+              className="mt-4 inline-flex items-center rounded-lg bg-teal-700 px-4 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+            >
+              Go to Verifications
+            </Link>
+          )}
+        </div>
       </div>
     );
   }

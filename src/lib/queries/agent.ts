@@ -82,11 +82,15 @@ export async function getReferralAgentData(
           select,
         })
       : (await prisma.agent.findFirst({
-          where: { referralCode: code, isActive: true },
+          where: { referralCode: code, isActive: true, isVerified: true },
           select,
         })) ??
         (await prisma.agent.findFirst({
-          where: { agentType: { not: "TRAVEL_PARTNER" }, isActive: true },
+          where: {
+            agentType: { not: "TRAVEL_PARTNER" },
+            isActive: true,
+            isVerified: true,
+          },
           orderBy: { createdAt: "asc" },
           select,
         }));
@@ -289,11 +293,15 @@ export async function getTravelPartnerData(
           select,
         })
       : (await prisma.agent.findFirst({
-          where: { referralCode: code, isActive: true },
+          where: { referralCode: code, isActive: true, isVerified: true },
           select,
         })) ??
         (await prisma.agent.findFirst({
-          where: { agentType: "TRAVEL_PARTNER", isActive: true },
+          where: {
+            agentType: "TRAVEL_PARTNER",
+            isActive: true,
+            isVerified: true,
+          },
           orderBy: { createdAt: "asc" },
           select,
         }));

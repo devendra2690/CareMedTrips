@@ -101,20 +101,13 @@ async function resolveDoctor(opts?: {
 
   if (slug) {
     return prisma.doctor.findFirst({
-      where: { slug, isActive: true },
+      where: { slug, isActive: true, isVerified: true },
       select,
     });
   }
 
-  const verified = await prisma.doctor.findFirst({
-    where: { isActive: true, isVerified: true },
-    orderBy: { fullName: "asc" },
-    select,
-  });
-  if (verified) return verified;
-
   return prisma.doctor.findFirst({
-    where: { isActive: true },
+    where: { isActive: true, isVerified: true },
     orderBy: { fullName: "asc" },
     select,
   });
@@ -128,7 +121,7 @@ export async function getDoctorPortalData(
     const [doctor, availableDoctors] = await Promise.all([
       resolveDoctor(resolvedOpts),
       prisma.doctor.findMany({
-        where: { isActive: true },
+        where: { isActive: true, isVerified: true },
         orderBy: { fullName: "asc" },
         select: { id: true, slug: true, fullName: true },
       }),
@@ -309,7 +302,7 @@ export async function getDoctorAvailabilityData(
     const [doctor, availableDoctors] = await Promise.all([
       resolveDoctor(resolvedOpts),
       prisma.doctor.findMany({
-        where: { isActive: true },
+        where: { isActive: true, isVerified: true },
         orderBy: { fullName: "asc" },
         select: { id: true, slug: true, fullName: true },
       }),

@@ -95,21 +95,16 @@ export async function getHospitalPortalData(
           })
         : slug
           ? prisma.hospital.findFirst({
-              where: { slug, isActive: true },
+              where: { slug, isActive: true, isVerified: true },
               select: hospitalSelect,
             })
-          : (await prisma.hospital.findFirst({
+          : prisma.hospital.findFirst({
               where: { isActive: true, isVerified: true },
               orderBy: { name: "asc" },
               select: hospitalSelect,
-            })) ??
-            (await prisma.hospital.findFirst({
-              where: { isActive: true },
-              orderBy: { name: "asc" },
-              select: hospitalSelect,
-            })),
+            }),
       prisma.hospital.findMany({
-        where: { isActive: true },
+        where: { isActive: true, isVerified: true },
         orderBy: { name: "asc" },
         select: { id: true, slug: true, name: true, city: true },
       }),
