@@ -10,8 +10,10 @@ export const metadata: Metadata = {
 };
 
 async function GuardedPatientProfile() {
-  await requireRole([PATIENT, ADMIN], { nextPath: "/portal/profile" });
-  return <PatientProfileClient />;
+  const session = await requireRole([PATIENT, ADMIN], {
+    nextPath: "/portal/profile",
+  });
+  return <PatientProfileClient isAdmin={session.user.role === ADMIN} />;
 }
 
 export default function PatientProfilePage() {

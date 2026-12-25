@@ -11,6 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { AdminEditLockBanner } from "@/components/admin/AdminEditLockBanner";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
 import { LanguagePicker } from "@/components/ui/LanguagePicker";
 import { resolveMediaUrl } from "@/lib/media-url";
@@ -70,7 +71,14 @@ function splitCsv(value: string): string[] {
     .filter(Boolean);
 }
 
-export function DoctorProfileClient() {
+export function DoctorProfileClient({
+  isAdmin = false,
+}: {
+  isAdmin?: boolean;
+}) {
+  const [adminEditUnlocked, setAdminEditUnlocked] = useState(false);
+  const isReadOnly = isAdmin && !adminEditUnlocked;
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -148,6 +156,7 @@ export function DoctorProfileClient() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isReadOnly) return;
     setSaving(true);
     setError(null);
     setSavedMsg(null);
@@ -213,6 +222,7 @@ export function DoctorProfileClient() {
   const handleAvatarSelected = async (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
+    if (isReadOnly) return;
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
@@ -246,6 +256,7 @@ export function DoctorProfileClient() {
   };
 
   const handleRemoveAvatar = async () => {
+    if (isReadOnly) return;
     setAvatarBusy(true);
     setError(null);
     setSavedMsg(null);
@@ -273,6 +284,14 @@ export function DoctorProfileClient() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
+      {isAdmin && (
+        <AdminEditLockBanner
+          unlocked={adminEditUnlocked}
+          onToggle={() => setAdminEditUnlocked((prev) => !prev)}
+          entityLabel={fullName || "this doctor's profile"}
+        />
+      )}
+
       {error && (
         <div className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -286,6 +305,10 @@ export function DoctorProfileClient() {
         </div>
       )}
 
+      <fieldset
+        disabled={isReadOnly}
+        className="space-y-6 disabled:opacity-90"
+      >
       {/* Profile Photo Uploader */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -429,6 +452,7 @@ export function DoctorProfileClient() {
               value={languagesSpoken}
               onChange={setLanguagesSpoken}
               placeholder="Select languages…"
+              disabled={isReadOnly}
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -576,20 +600,24 @@ export function DoctorProfileClient() {
         </div>
       </section>
 
-      <div className="flex flex-wrap justify-end gap-3">
-        <button
-          type="submit"
-          disabled={saving}
-          className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-60"
-        >
-          {saving ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Save className="h-4 w-4" />
-          )}
-          Save Profile
-        </button>
-      </div>
+      </fieldset>
+
+      {!isReadOnly && (
+        <div className="flex flex-wrap justify-end gap-3">
+          <button
+            type="submit"
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-60"
+          >
+            {saving ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Save className="h-4 w-4" />
+            )}
+            Save Profile
+          </button>
+        </div>
+      )}
     </form>
   );
 }

@@ -12,6 +12,7 @@ import {
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { AdminEditLockBanner } from "@/components/admin/AdminEditLockBanner";
 import { formatDayOfWeek } from "@/components/public/format";
 import type { DoctorAvailabilityData } from "@/lib/queries/doctor";
 
@@ -23,6 +24,9 @@ export function DoctorAvailabilityClient({
   isAdmin?: boolean;
 }) {
   const router = useRouter();
+  const [adminEditUnlocked, setAdminEditUnlocked] = useState(false);
+  const isReadOnly = isAdmin && !adminEditUnlocked;
+
   const [dayOfWeek, setDayOfWeek] = useState<string>("1");
   const [startTime, setStartTime] = useState<string>("09:00");
   const [endTime, setEndTime] = useState<string>("13:00");
@@ -43,7 +47,7 @@ export function DoctorAvailabilityClient({
 
   const handleAddRule = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!data.doctor) return;
+    if (!data.doctor || isReadOnly) return;
     setBusy(true);
     setFeedback(null);
     try {
@@ -80,7 +84,7 @@ export function DoctorAvailabilityClient({
 
   const handleAddBlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!data.doctor || !blockStart || !blockEnd) return;
+    if (!data.doctor || !blockStart || !blockEnd || isReadOnly) return;
     setBusy(true);
     setFeedback(null);
     try {
@@ -119,6 +123,7 @@ export function DoctorAvailabilityClient({
     kind: "AVAILABILITY" | "BLOCKED_DATE",
     id: string,
   ) => {
+    if (isReadOnly) return;
     setBusy(true);
     setFeedback(null);
     try {
@@ -176,6 +181,14 @@ export function DoctorAvailabilityClient({
         )}
       </div>
 
+      {isAdmin && (
+        <AdminEditLockBanner
+          unlocked={adminEditUnlocked}
+          onToggle={() => setAdminEditUnlocked((prev) => !prev)}
+          entityLabel={data.doctor?.fullName ?? "this doctor's schedule"}
+        />
+      )}
+
       {feedback && (
         <div
           className={`flex items-start gap-2.5 rounded-xl border px-4 py-3 text-sm ${
@@ -193,19 +206,23 @@ export function DoctorAvailabilityClient({
         </div>
       )}
 
-      {/* Weekly Recurring Rules */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="mb-4 flex items-center gap-2">
-          <CalendarClock className="h-5 w-5 text-teal-700" />
-          <h2 className="text-lg font-semibold text-slate-900">
-            Weekly Recurring Hours (IST)
-          </h2>
-        </div>
+      <fieldset
+        disabled={isReadOnly}
+        className="space-y-8 disabled:opacity-90"
+      >
+        {/* Weekly Recurring Rules */}
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-4 flex items-center gap-2">
+            <CalendarClock className="h-5 w-5 text-teal-700" />
+            <h2 className="text-lg font-semibold text-slate-900">
+              Weekly Recurring Hours (IST)
+            </h2>
+          </div>
 
-        <form
-          onSubmit={handleAddRule}
-          className="mb-6 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-6"
-        >
+          <form
+            onSubmit={handleAddRule}
+            className="mb-6 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 sm:grid-cols-2 lg:grid-cols-6"
+          >
           <select
             value={dayOfWeek}
             onChange={(e) => setDayOfWeek(e.target.value)}
@@ -296,9 +313,9 @@ export function DoctorAvailabilityClient({
                 </div>
                 <button
                   type="button"
-                  disabled={busy}
+                  disabled={busy || isReadOnly}
                   onClick={() => void handleDelete("AVAILABILITY", rule.id)}
-                  className="inline-flex items-center gap-1 rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                  className="inline-flex items-center gap-1 rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label="Delete availability rule"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -375,9 +392,9 @@ export function DoctorAvailabilityClient({
                 </div>
                 <button
                   type="button"
-                  disabled={busy}
+                  disabled={busy || isReadOnly}
                   onClick={() => void handleDelete("BLOCKED_DATE", block.id)}
-                  className="inline-flex items-center gap-1 rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                  className="inline-flex items-center gap-1 rounded-lg p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600 disabled:cursor-not-allowed disabled:opacity-40"
                   aria-label="Delete blocked date"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -387,6 +404,7 @@ export function DoctorAvailabilityClient({
           </ul>
         )}
       </section>
+      </fieldset>
     </div>
   );
 }

@@ -56,7 +56,7 @@ async function resolveHospitalId({
   }
   if (entityId) return entityId;
   const first = await prisma.hospital.findFirst({
-    where: { isActive: true },
+    where: { isActive: true, isVerified: true },
     orderBy: { createdAt: "asc" },
     select: { id: true },
   });

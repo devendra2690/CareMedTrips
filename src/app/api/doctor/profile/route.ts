@@ -57,7 +57,7 @@ async function resolveDoctorId({
   }
   if (entityId) return entityId;
   const first = await prisma.doctor.findFirst({
-    where: { isActive: true },
+    where: { isActive: true, isVerified: true },
     orderBy: { createdAt: "asc" },
     select: { id: true },
   });

@@ -51,7 +51,7 @@ async function resolveAgentId({
   }
   if (entityId) return entityId;
   const first = await prisma.agent.findFirst({
-    where: { isActive: true },
+    where: { isActive: true, isVerified: true },
     orderBy: { createdAt: "asc" },
     select: { id: true },
   });

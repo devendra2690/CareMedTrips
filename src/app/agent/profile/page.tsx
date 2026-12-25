@@ -15,10 +15,10 @@ export const metadata: Metadata = {
 };
 
 async function GuardedAgentProfile() {
-  await requireRole([REFERRAL_AGENT, TRAVEL_AGENT, ADMIN], {
+  const session = await requireRole([REFERRAL_AGENT, TRAVEL_AGENT, ADMIN], {
     nextPath: "/agent/profile",
   });
-  return <AgentProfileClient />;
+  return <AgentProfileClient isAdmin={session.user.role === ADMIN} />;
 }
 
 export default function AgentProfilePage() {
