@@ -7,6 +7,7 @@ import {
   Building2,
   CheckCircle2,
   FileQuestion,
+  Home,
   Loader2,
   Mail,
   Phone,
@@ -231,6 +232,13 @@ export function HospitalPortalClient({
                 Back to Admin
               </Link>
             )}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"
+            >
+              <Home className="h-3.5 w-3.5" />
+              Home
+            </Link>
             <Link
               href="/hospital/profile"
               className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"

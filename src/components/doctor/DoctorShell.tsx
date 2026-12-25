@@ -46,13 +46,22 @@ export function DoctorShell({
                 Doctor <span className="text-teal-700">&amp; PA</span>
               </span>
             </Link>
-            <Link
-              href="/doctors"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 lg:hidden"
-            >
-              <Search className="h-3.5 w-3.5" />
-              Directory
-            </Link>
+            <div className="flex items-center gap-1.5 lg:hidden">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"
+              >
+                <Home className="h-3.5 w-3.5" />
+                Home
+              </Link>
+              <Link
+                href="/doctors"
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"
+              >
+                <Search className="h-3.5 w-3.5" />
+                Directory
+              </Link>
+            </div>
           </div>
 
           <nav className="flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col lg:space-y-1 lg:p-4">

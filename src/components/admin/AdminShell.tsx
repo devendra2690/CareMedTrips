@@ -110,6 +110,18 @@ export function AdminShell({
                 >
                   Hospital Portal →
                 </Link>
+                <Link
+                  href="/agent"
+                  className="block rounded-lg px-3 py-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+                >
+                  Referral Agent Portal →
+                </Link>
+                <Link
+                  href="/agent/travel"
+                  className="block rounded-lg px-3 py-2 text-slate-400 hover:bg-slate-800 hover:text-white"
+                >
+                  Travel Partner Portal →
+                </Link>
                 {user && (
                   <div className="pt-3">
                     <UserMenu user={user} variant="sidebarDark" />

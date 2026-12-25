@@ -1,4 +1,4 @@
-import { ArrowLeft, Building2 } from "lucide-react";
+import { ArrowLeft, Building2, Home } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -44,6 +44,19 @@ async function GuardedHospitalProfile() {
                 Back to Admin
               </Link>
             )}
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"
+            >
+              <Home className="h-3.5 w-3.5" />
+              Home
+            </Link>
+            <Link
+              href="/doctors"
+              className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"
+            >
+              Public Directory
+            </Link>
             <Link
               href="/hospital"
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 hover:border-teal-600 hover:text-teal-700"
