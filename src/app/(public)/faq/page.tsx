@@ -1,7 +1,11 @@
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import {
+  type CategorizedFaq,
+  type FaqCategoryKey,
+  FaqInteractiveClient,
+} from "@/components/public/FaqInteractiveClient";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GENERAL_FAQS } from "@/lib/treatments";
 
@@ -23,11 +27,27 @@ export const metadata: Metadata = {
   },
 };
 
+const FAQ_CATEGORIES: Record<number, Exclude<FaqCategoryKey, "ALL">> = {
+  0: "VETTING",
+  1: "VETTING",
+  2: "PRICING",
+  3: "VISA",
+  4: "PRICING",
+  5: "CARE",
+  6: "CARE",
+  7: "CARE",
+};
+
 export default function FaqPage() {
   const baseUrl = (process.env.APP_URL || "https://caremedtrips.com").replace(
     /\/$/,
     "",
   );
+  const categorizedItems: CategorizedFaq[] = GENERAL_FAQS.map((faq, idx) => ({
+    ...faq,
+    category: FAQ_CATEGORIES[idx] ?? "VETTING",
+  }));
+
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -50,24 +70,25 @@ export default function FaqPage() {
   };
 
   return (
-    <main className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <JsonLd data={faqJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
+      {/* Photo Hero Banner */}
       <section className="relative overflow-hidden rounded-3xl bg-slate-900 shadow-sm">
         <Image
           src="/images/hero-caremedtrips.jpg"
           alt="Sunlit hospital lobby and international patient concierge lounge"
           fill
           priority
-          sizes="(max-width: 1024px) 100vw, 896px"
+          sizes="(max-width: 1152px) 100vw, 1088px"
           className="object-cover object-center"
         />
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-teal-950/75 to-slate-950/45"
         />
-        <div className="relative px-6 py-10 sm:px-10 sm:py-14">
+        <div className="relative px-6 py-12 sm:px-10 sm:py-16">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-teal-100 ring-1 ring-inset ring-white/25 backdrop-blur-sm">
             <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
             Trust &amp; Transparency
@@ -76,54 +97,13 @@ export default function FaqPage() {
             Frequently Asked Questions
           </h1>
           <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
-            Everything international patients ask about surgeon vetting, direct
-            hospital payments, Indian Medical Visas, and post-treatment
-            recovery.
+            Clear answers on surgeon vetting, direct hospital payments, Indian
+            Medical Visas (VIL), indicative costs, and post-treatment recovery.
           </p>
         </div>
       </section>
 
-      <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <div className="divide-y divide-slate-100">
-          {GENERAL_FAQS.map((faq) => (
-            <article key={faq.question} className="py-5 first:pt-0 last:pb-0">
-              <h2 className="text-lg font-semibold text-slate-900">
-                {faq.question}
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                {faq.answer}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-teal-200 bg-teal-50/70 p-6">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">
-            Ready to compare verified specialists?
-          </h2>
-          <p className="mt-0.5 text-sm text-slate-600">
-            Browse NMC &amp; JCI/NABH verified doctors or explore indicative
-            treatment cost guides.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href="/treatments"
-            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:border-teal-600 hover:text-teal-700"
-          >
-            Treatments
-          </Link>
-          <Link
-            href="/doctors"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
-          >
-            Browse Doctors
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </div>
+      <FaqInteractiveClient items={categorizedItems} />
     </main>
   );
 }
