@@ -59,18 +59,18 @@ export default function PrivacyPage() {
       <JsonLd data={pageJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-inset ring-teal-700/20">
-          <ShieldCheck className="h-3.5 w-3.5" />
+      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-slate-900 px-6 py-10 text-white shadow-sm sm:px-10 sm:py-12">
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-teal-100 ring-1 ring-inset ring-white/25">
+          <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
           Privacy &amp; Data Protection
         </span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
           Privacy Policy
         </h1>
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-teal-100/80">
           Last updated: {LAST_UPDATED}
         </p>
-      </div>
+      </section>
 
       <div className="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-sm sm:p-8 sm:text-base">
         <section>

@@ -1,5 +1,6 @@
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { GENERAL_FAQS } from "@/lib/treatments";
@@ -53,19 +54,34 @@ export default function FaqPage() {
       <JsonLd data={faqJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      <div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-inset ring-teal-700/20">
-          <ShieldCheck className="h-3.5 w-3.5" />
-          Trust &amp; Transparency
-        </span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Frequently Asked Questions
-        </h1>
-        <p className="mt-2 text-base leading-relaxed text-slate-600">
-          Everything international patients ask about surgeon vetting, direct
-          hospital payments, Indian Medical Visas, and post-treatment recovery.
-        </p>
-      </div>
+      <section className="relative overflow-hidden rounded-3xl bg-slate-900 shadow-sm">
+        <Image
+          src="/images/hero-caremedtrips.jpg"
+          alt="Sunlit hospital lobby and international patient concierge lounge"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 896px"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-teal-950/75 to-slate-950/45"
+        />
+        <div className="relative px-6 py-10 sm:px-10 sm:py-14">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-teal-100 ring-1 ring-inset ring-white/25 backdrop-blur-sm">
+            <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
+            Trust &amp; Transparency
+          </span>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Frequently Asked Questions
+          </h1>
+          <p className="mt-2 max-w-2xl text-base leading-relaxed text-slate-200">
+            Everything international patients ask about surgeon vetting, direct
+            hospital payments, Indian Medical Visas, and post-treatment
+            recovery.
+          </p>
+        </div>
+      </section>
 
       <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="divide-y divide-slate-100">

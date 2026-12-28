@@ -5,6 +5,7 @@ import {
   Plane,
   Stethoscope,
 } from "lucide-react";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PartnerApplyForm } from "@/components/public/PartnerApplyForm";
@@ -100,20 +101,34 @@ export default function PartnersPage() {
       <JsonLd data={pageJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
 
-      <div className="max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
-          Partner Network
-        </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Associate with CareMedTrips
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-slate-600">
-          Whether you run a JCI/NABH accredited hospital, practice as a
-          specialist surgeon, refer international patients, or coordinate medical
-          travel—our dedicated portals streamline onboarding, trust, and patient
-          care.
-        </p>
-      </div>
+      <section className="relative overflow-hidden rounded-3xl bg-slate-900 shadow-sm">
+        <Image
+          src="/images/partner-network.jpg"
+          alt="Contemporary multi-specialty hospital campus in India at golden hour"
+          fill
+          priority
+          sizes="(max-width: 1152px) 100vw, 1088px"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-teal-950/75 to-slate-950/40"
+        />
+        <div className="relative max-w-3xl px-6 py-12 sm:px-10 sm:py-16">
+          <p className="text-xs font-semibold uppercase tracking-wide text-teal-300">
+            Partner Network
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Associate with CareMedTrips
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-slate-200">
+            Whether you run a JCI/NABH accredited hospital, practice as a
+            specialist surgeon, refer international patients, or coordinate
+            medical travel—our dedicated portals streamline onboarding, trust,
+            and patient care.
+          </p>
+        </div>
+      </section>
 
       {/* Track Benefits */}
       <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

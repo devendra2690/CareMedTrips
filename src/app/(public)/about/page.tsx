@@ -7,6 +7,7 @@ import {
   Wallet,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -94,21 +95,36 @@ export default function AboutPage() {
       <JsonLd data={breadcrumbJsonLd} />
 
       {/* Hero */}
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 ring-1 ring-inset ring-teal-700/20">
-          <Building2 className="h-3.5 w-3.5" />
-          About CareMedTrips
-        </span>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Making cross-border medical care transparent, verified, and calm
-        </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600">
-          Traveling abroad for surgery shouldn&apos;t mean relying on opaque
-          brokers or unverified WhatsApp quotes. CareMedTrips gives international
-          patients open access to vetted Indian surgeons, accredited hospitals,
-          indicative USD cost ranges, and a single workspace connecting
-          consultation, visas, travel, and post-operative follow-up.
-        </p>
+      <section className="relative overflow-hidden rounded-3xl bg-slate-900 shadow-sm">
+        <Image
+          src="/images/about-hospital.jpg"
+          alt="Specialist doctors consulting together inside a bright modern hospital corridor"
+          fill
+          priority
+          sizes="(max-width: 1024px) 100vw, 1024px"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-teal-950/75 to-slate-950/45"
+        />
+        <div className="relative px-6 py-12 sm:px-10 sm:py-16">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-teal-100 ring-1 ring-inset ring-white/25 backdrop-blur-sm">
+            <Building2 className="h-3.5 w-3.5 text-teal-300" />
+            About CareMedTrips
+          </span>
+          <h1 className="mt-4 max-w-3xl text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Making cross-border medical care transparent, verified, and calm
+          </h1>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-200">
+            Traveling abroad for surgery shouldn&apos;t mean relying on opaque
+            brokers or unverified WhatsApp quotes. CareMedTrips gives
+            international patients open access to vetted Indian surgeons,
+            accredited hospitals, indicative USD cost ranges, and a single
+            workspace connecting consultation, visas, travel, and post-operative
+            follow-up.
+          </p>
+        </div>
       </section>
 
       {/* Core Principles */}

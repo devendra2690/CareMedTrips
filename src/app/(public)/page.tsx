@@ -9,6 +9,7 @@ import {
   Stethoscope,
   Video,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { MEDICAL_SPECIALTIES } from "@/lib/specialties";
@@ -109,18 +110,30 @@ export default function HomePage() {
       <JsonLd data={organizationJsonLd} />
       <JsonLd data={websiteJsonLd} />
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-teal-50/40 to-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-slate-900">
+        <Image
+          src="/images/hero-caremedtrips.jpg"
+          alt="Sunlit modern accredited hospital lobby and international patient concierge lounge in India"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-slate-950/75 via-teal-950/70 to-slate-950/85"
+        />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3.5 py-1 text-xs font-semibold text-teal-800 ring-1 ring-inset ring-teal-700/20">
-              <ShieldCheck className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-teal-100 ring-1 ring-inset ring-white/25 backdrop-blur-sm">
+              <ShieldCheck className="h-3.5 w-3.5 text-teal-300" />
               JCI &amp; NABH Accredited Indian Hospitals
             </span>
-            <h1 className="mt-5 text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Trusted Surgical Care in India,{" "}
-              <span className="text-teal-700">Verified Before You Fly</span>
+              <span className="text-teal-300">Verified Before You Fly</span>
             </h1>
-            <p className="mt-5 text-lg leading-relaxed text-slate-600">
+            <p className="mt-5 text-lg leading-relaxed text-slate-200">
               Compare vetted specialists by audited procedure volume, medical
               credentials, and transparent hospital packages—then coordinate your
               consultation, visa, and travel in one place.
@@ -130,7 +143,7 @@ export default function HomePage() {
             <form
               action="/doctors"
               method="GET"
-              className="mx-auto mt-8 flex max-w-2xl flex-col gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 shadow-md sm:flex-row sm:items-center"
+              className="mx-auto mt-8 flex max-w-2xl flex-col gap-2.5 rounded-2xl border border-white/20 bg-white p-2.5 shadow-xl sm:flex-row sm:items-center"
             >
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -162,29 +175,29 @@ export default function HomePage() {
               </button>
             </form>
 
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-500">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-200">
               <span>Popular searches:</span>
               <Link
                 href="/doctors?q=Knee"
-                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+                className="font-medium text-white underline decoration-teal-300/60 underline-offset-4 hover:text-teal-200"
               >
                 Robotic Knee Replacement
               </Link>
               <Link
                 href="/doctors?q=CABG"
-                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+                className="font-medium text-white underline decoration-teal-300/60 underline-offset-4 hover:text-teal-200"
               >
                 Off-Pump CABG
               </Link>
               <Link
                 href="/doctors?city=Mumbai"
-                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+                className="font-medium text-white underline decoration-teal-300/60 underline-offset-4 hover:text-teal-200"
               >
                 Mumbai
               </Link>
               <Link
                 href="/doctors?city=Chennai"
-                className="font-medium text-slate-700 underline decoration-slate-300 underline-offset-4 hover:text-teal-700"
+                className="font-medium text-white underline decoration-teal-300/60 underline-offset-4 hover:text-teal-200"
               >
                 Chennai
               </Link>
@@ -280,26 +293,41 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {TREATMENT_GUIDES.map((t) => (
             <Link
               key={t.slug}
               href={`/treatments/${t.slug}`}
-              className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:border-teal-300 hover:shadow-md"
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-teal-300 hover:shadow-md"
             >
-              <p className="text-xs font-semibold text-teal-700">
-                {t.specialty}
-              </p>
-              <h3 className="mt-1 text-base font-semibold text-slate-900 group-hover:text-teal-800">
-                {t.shortTitle} in India
-              </h3>
-              <p className="mt-2 text-lg font-bold text-slate-900">
-                {t.priceRangeUsd}{" "}
-                <span className="text-xs font-medium text-slate-500">USD</span>
-              </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Stay: {t.hospitalStayDays} · Trip: {t.totalTripDays}
-              </p>
+              <div className="relative h-44 w-full overflow-hidden bg-slate-100">
+                <Image
+                  src={t.imageUrl}
+                  alt={t.imageAlt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"
+                />
+                <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800 shadow-xs">
+                  {t.specialty}
+                </span>
+              </div>
+              <div className="p-5">
+                <h3 className="text-base font-semibold text-slate-900 group-hover:text-teal-800">
+                  {t.shortTitle} in India
+                </h3>
+                <p className="mt-2 text-lg font-bold text-slate-900">
+                  {t.priceRangeUsd}{" "}
+                  <span className="text-xs font-medium text-slate-500">USD</span>
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  Stay: {t.hospitalStayDays} · Trip: {t.totalTripDays}
+                </p>
+              </div>
             </Link>
           ))}
         </div>
@@ -307,31 +335,46 @@ export default function HomePage() {
 
       {/* Partner With CareMedTrips */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
-          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
-                Grow With Us
-              </p>
-              <h2 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
-                Partner with CareMedTrips
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-                Join our verified network to serve international patients with
-                dedicated portals, direct hospital billing, and transparent
-                referral tracking.
-              </p>
+        <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+          <div className="relative h-56 w-full overflow-hidden bg-slate-900 sm:h-64">
+            <Image
+              src="/images/partner-network.jpg"
+              alt="Contemporary multi-specialty accredited hospital campus in India at golden hour"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1216px"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-teal-950/65 to-slate-950/35"
+            />
+            <div className="relative flex h-full flex-col justify-end p-6 sm:p-10">
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="max-w-2xl">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-teal-300">
+                    Grow With Us
+                  </p>
+                  <h2 className="mt-1 text-3xl font-bold tracking-tight text-white">
+                    Partner with CareMedTrips
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-200 sm:text-base">
+                    Join our verified network to serve international patients
+                    with dedicated portals, direct hospital billing, and
+                    transparent referral tracking.
+                  </p>
+                </div>
+                <Link
+                  href="/partners"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-teal-50"
+                >
+                  View all options
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
-            <Link
-              href="/partners"
-              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
-            >
-              View all partner options
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 p-6 sm:p-10 md:grid-cols-3">
             <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15">
                 <Building2 className="h-5 w-5" />

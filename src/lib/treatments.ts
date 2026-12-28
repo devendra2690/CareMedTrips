@@ -13,6 +13,8 @@ export interface TreatmentGuide {
   hospitalStayDays: string;
   totalTripDays: string;
   typicalSavingsNote: string;
+  imageUrl: string;
+  imageAlt: string;
   overview: string[];
   includedInQuotes: string[];
   recommendedDocuments: string[];
@@ -32,6 +34,8 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     totalTripDays: "14–21 days",
     typicalSavingsNote:
       "Indicative ranges are typically 60–75% lower than self-pay rates in the US, UK, or Australia. Final written quotes depend on unilateral vs. bilateral surgery and implant selection.",
+    imageUrl: "/images/treatment-knee.jpg",
+    imageAlt: "Modern orthopedic robotic surgical suite in India",
     overview: [
       "Indian tertiary hospitals perform high volumes of primary, bilateral, and robotic-assisted total knee arthroplasty (TKA) using FDA- and CE-approved implants.",
       "Patients start with an online video consultation and X-ray/MRI review so the orthopedic surgeon can confirm surgical candidacy, implant options, and a written hospital package estimate before booking flights.",
@@ -79,6 +83,8 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     totalTripDays: "14–21 days",
     typicalSavingsNote:
       "Actual hospital quotes depend on implant bearing surface (ceramic vs. polyethylene), robotic navigation, and whether the case is primary or revision surgery.",
+    imageUrl: "/images/treatment-hip.jpg",
+    imageAlt: "Bright hospital physiotherapy and joint rehabilitation studio",
     overview: [
       "Total hip arthroplasty (THA) restores mobility and relieves severe arthritis or avascular necrosis pain using internationally certified prostheses.",
       "During your initial video consult, your surgeon evaluates hip X-rays, bone quality, and prior surgical history to propose the safest surgical approach and realistic recovery plan.",
@@ -120,6 +126,8 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     totalTripDays: "21–28 days",
     typicalSavingsNote:
       "Final quotes vary by number of grafts, ICU duration, pre-existing conditions (such as diabetes or kidney function), and hospital room category.",
+    imageUrl: "/images/treatment-cardiac.jpg",
+    imageAlt: "State-of-the-art cardiology diagnostic and cardiac care suite",
     overview: [
       "Major cardiac institutes in Mumbai, Chennai, Bengaluru, and Delhi NCR perform thousands of beating-heart (off-pump) and conventional CABG surgeries annually with dedicated cardiac ICUs.",
       "Every international cardiac case undergoes pre-travel cardiothoracic review of angiography films and echo reports before issuing a written estimate and Visa Invitation Letter.",
@@ -161,6 +169,8 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     totalTripDays: "14–21 days",
     typicalSavingsNote:
       "Cost depends strongly on single-level vs. multi-level surgery, instrumentation/implants, and navigation-assisted techniques.",
+    imageUrl: "/images/treatment-spine.jpg",
+    imageAlt: "Modern MRI imaging and spine diagnostics suite",
     overview: [
       "Accredited Indian spine centers offer endoscopic discectomy, TLIF/ALIF spinal fusion, and artificial disc replacement guided by intraoperative neuro-monitoring.",
       "Because spine surgery depends heavily on exact imaging, MRI DICOM upload and a direct video consult with the operating surgeon are completed prior to travel.",
@@ -202,6 +212,8 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     totalTripDays: "60–90 days",
     typicalSavingsNote:
       "Ranges cover typical living-donor adult transplant packages; pediatric, acute liver failure, or extended ICU cases are quoted individually.",
+    imageUrl: "/images/treatment-liver.jpg",
+    imageAlt: "Serene modern hospital recovery suite overlooking green trees",
     overview: [
       "India is a global center for living-donor liver transplantation (LDLT), requiring strict legal, ethical, and blood-group/anatomical compatibility clearance under Indian transplant regulations.",
       "CareMedTrips coordinates pre-travel document checklists, donor evaluation scheduling, Visa Invitation Letters for both recipient and donor, and long-stay recovery planning.",
@@ -243,6 +255,8 @@ export const TREATMENT_GUIDES: TreatmentGuide[] = [
     totalTripDays: "18–25 days",
     typicalSavingsNote:
       "Indicative ranges reflect a standard single IVF cycle. Additional options such as ICSI, PGT genetic testing, frozen embryo transfer, or medications are itemized on the hospital quote.",
+    imageUrl: "/images/treatment-ivf.jpg",
+    imageAlt: "Warm sunlit modern fertility and family wellness clinic lounge",
     overview: [
       "International couples can complete initial fertility consultations, baseline hormone review, and cycle timing remotely so in-country time in India stays focused and predictable.",
       "All procedures are performed directly at licensed fertility clinics and accredited hospitals following Indian ART regulatory standards.",

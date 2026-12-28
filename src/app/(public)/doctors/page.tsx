@@ -10,6 +10,7 @@ import {
   Star,
 } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DoctorAvatar } from "@/components/public/DoctorAvatar";
@@ -287,18 +288,33 @@ export default function DoctorsPage({
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       <JsonLd data={collectionJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
-      <div className="mb-8 max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
-          Verified Specialist Directory
-        </p>
-        <h1 className="mt-1 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Compare NMC &amp; JCI/NABH Verified Surgeons
-        </h1>
-        <p className="mt-2 text-base text-slate-600">
-          Inspect full credential timelines, audited procedure volumes, and
-          transparent hospital package ranges before booking a video consultation.
-        </p>
-      </div>
+      <section className="relative mb-8 overflow-hidden rounded-3xl bg-slate-900 shadow-sm">
+        <Image
+          src="/images/about-hospital.jpg"
+          alt="Verified specialist doctors collaborating inside a modern hospital corridor"
+          fill
+          priority
+          sizes="(max-width: 1280px) 100vw, 1216px"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-teal-950/75 to-slate-950/45"
+        />
+        <div className="relative max-w-3xl px-6 py-10 sm:px-10 sm:py-12">
+          <p className="text-xs font-semibold uppercase tracking-wide text-teal-300">
+            Verified Specialist Directory
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Compare NMC &amp; JCI/NABH Verified Surgeons
+          </h1>
+          <p className="mt-2 text-base text-slate-200">
+            Inspect full credential timelines, audited procedure volumes, and
+            transparent hospital package ranges before booking a video
+            consultation.
+          </p>
+        </div>
+      </section>
 
       <Suspense fallback={<DoctorsDirectorySkeleton />}>
         <DoctorsDirectoryContent searchParams={searchParams} />
