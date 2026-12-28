@@ -44,6 +44,9 @@ export async function GET() {
     `- [Verified Surgeons Directory](${baseUrl}/doctors): Filter verified specialists by specialty, city, language, JCI/NABH accreditation, and package range`,
     `- [Treatments & Indicative Costs in India](${baseUrl}/treatments): Procedure guides with USD ranges, hospital stay, and trip timelines`,
     `- [Frequently Asked Questions](${baseUrl}/faq): Vetting standards, direct hospital payments, e-Medical Visa (VIL), and post-op care`,
+    `- [About CareMedTrips](${baseUrl}/about): Mission, verification standards, and transparent direct-hospital-payment model`,
+    `- [Privacy Policy](${baseUrl}/privacy): Role-based access scoping and health/passport data protection`,
+    `- [Terms & Conditions](${baseUrl}/terms): Platform role, medical disclaimers, payments, and visa caveats`,
     "",
     "## Treatment Cost Guides (Indicative USD Ranges)",
     ...TREATMENT_GUIDES.map(

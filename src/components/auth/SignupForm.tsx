@@ -209,7 +209,23 @@ export function SignupForm({ googleEnabled }: { googleEnabled: boolean }) {
               className="mt-0.5 h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
             />
             <span>
-              I agree to CareMedTrips contacting me regarding consultations,
+              I agree to the{" "}
+              <Link
+                href="/terms"
+                target="_blank"
+                className="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800"
+              >
+                Terms &amp; Conditions
+              </Link>{" "}
+              and{" "}
+              <Link
+                href="/privacy"
+                target="_blank"
+                className="font-medium text-teal-700 underline underline-offset-2 hover:text-teal-800"
+              >
+                Privacy Policy
+              </Link>
+              , and to CareMedTrips contacting me regarding consultations,
               document requests, and care coordination.
             </span>
           </label>

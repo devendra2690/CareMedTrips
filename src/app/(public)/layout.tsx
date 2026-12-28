@@ -11,13 +11,14 @@ export default function PublicLayout({
       <PublicHeader />
       <div className="flex-1">{children}</div>
       <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div>
             <p className="font-medium text-slate-700">
               CareMedTrips — Verified International Care Coordination
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
-              Direct hospital payments. NMC &amp; JCI/NABH verified partners.
+              Direct hospital payments. NMC &amp; JCI/NABH verified partners. ©
+              2026 CareMedTrips.
             </p>
           </div>
           <nav
@@ -30,8 +31,17 @@ export default function PublicLayout({
             <Link href="/treatments" className="hover:text-teal-700">
               Treatments &amp; Costs
             </Link>
+            <Link href="/about" className="hover:text-teal-700">
+              About Us
+            </Link>
             <Link href="/faq" className="hover:text-teal-700">
               FAQ
+            </Link>
+            <Link href="/privacy" className="hover:text-teal-700">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-teal-700">
+              Terms &amp; Conditions
             </Link>
             <a href="/llms.txt" className="hover:text-teal-700">
               llms.txt
