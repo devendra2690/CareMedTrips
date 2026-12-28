@@ -51,6 +51,9 @@ export default function PublicLayout({
             <Link href="/about" className="hover:text-teal-700">
               About Us
             </Link>
+            <Link href="/partners" className="hover:text-teal-700">
+              Partner With Us
+            </Link>
             <Link href="/faq" className="hover:text-teal-700">
               FAQ
             </Link>

@@ -45,6 +45,7 @@ export async function GET() {
     `- [Treatments & Indicative Costs in India](${baseUrl}/treatments): Procedure guides with USD ranges, hospital stay, and trip timelines`,
     `- [Frequently Asked Questions](${baseUrl}/faq): Vetting standards, direct hospital payments, e-Medical Visa (VIL), and post-op care`,
     `- [About CareMedTrips](${baseUrl}/about): Mission, verification standards, and transparent direct-hospital-payment model`,
+    `- [Partner With CareMedTrips](${baseUrl}/partners): Onboarding for JCI/NABH hospitals, specialist surgeons, referral agents, and travel partners`,
     `- [Privacy Policy](${baseUrl}/privacy): Role-based access scoping and health/passport data protection`,
     `- [Terms & Conditions](${baseUrl}/terms): Platform role, medical disclaimers, payments, and visa caveats`,
     "",

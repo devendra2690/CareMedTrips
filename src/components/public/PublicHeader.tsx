@@ -82,6 +82,12 @@ export function PublicHeader() {
             About
           </Link>
           <Link
+            href="/partners"
+            className="hidden whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 lg:inline"
+          >
+            Partners
+          </Link>
+          <Link
             href="/#how-it-works"
             className="hidden whitespace-nowrap text-sm font-medium text-slate-600 transition-colors hover:text-teal-700 lg:inline"
           >

@@ -1267,3 +1267,44 @@ model ConsentEvent {
   @@index([patientId, consentType, createdAt(sort: Desc)], name: "idx_consent_events_patient")
   @@map("consent_events")
 }
+
+enum PartnerType {
+  HOSPITAL
+  DOCTOR
+  REFERRAL_AGENT
+  TRAVEL_PARTNER
+
+  @@map("partner_type")
+}
+
+enum PartnerInquiryStatus {
+  NEW
+  CONTACTED
+  APPROVED
+  REJECTED
+
+  @@map("partner_inquiry_status")
+}
+
+model PartnerInquiry {
+  id               String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  partnerType      PartnerType          @map("partner_type")
+  fullName         String               @map("full_name")
+  organizationName String?              @map("organization_name")
+  email            String
+  phoneE164        String?              @map("phone_e164")
+  countryCode      String               @map("country_code") @db.VarChar(2)
+  city             String?
+  specialty        String?
+  accreditations   String?
+  websiteUrl       String?              @map("website_url")
+  message          String?
+  status           PartnerInquiryStatus @default(NEW)
+  adminNotes       String?              @map("admin_notes")
+  createdAt        DateTime             @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt        DateTime             @default(now()) @updatedAt @map("updated_at") @db.Timestamptz
+
+  @@index([status, createdAt(sort: Desc)], name: "idx_partner_inquiries_status_created")
+  @@index([partnerType], name: "idx_partner_inquiries_type")
+  @@map("partner_inquiries")
+}

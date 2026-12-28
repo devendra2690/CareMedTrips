@@ -2,9 +2,11 @@ import {
   ArrowRight,
   Building2,
   ClipboardCheck,
+  Handshake,
   Plane,
   Search,
   ShieldCheck,
+  Stethoscope,
   Video,
 } from "lucide-react";
 import Link from "next/link";
@@ -300,6 +302,108 @@ export default function HomePage() {
               </p>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Partner With CareMedTrips */}
+      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-wide text-teal-700">
+                Grow With Us
+              </p>
+              <h2 className="mt-1 text-3xl font-bold tracking-tight text-slate-900">
+                Partner with CareMedTrips
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+                Join our verified network to serve international patients with
+                dedicated portals, direct hospital billing, and transparent
+                referral tracking.
+              </p>
+            </div>
+            <Link
+              href="/partners"
+              className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
+            >
+              View all partner options
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+            <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15">
+                <Building2 className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                Hospitals
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Receive pre-screened international cases, issue quotes &amp; VIL
+                letters from your International Desk portal, and collect
+                deposits directly.
+              </p>
+              <Link
+                href="/partners?type=HOSPITAL"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
+              >
+                Partner as a Hospital
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15">
+                <Stethoscope className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                Doctors &amp; Surgeons
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Showcase a verified NMC / FRCS dossier—whether affiliated with
+                partner hospitals or independent—and manage video consults and
+                OT leave effortlessly.
+              </p>
+              <Link
+                href="/partners?type=DOCTOR"
+                className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-teal-700 hover:text-teal-800"
+              >
+                Apply as a Doctor
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700 ring-1 ring-inset ring-teal-700/15">
+                <Handshake className="h-5 w-5" />
+              </span>
+              <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                Referral &amp; Travel Partners
+              </h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Refer patients with a 9-month attributed link or coordinate
+                flights, airport pickup, and recovery hotels inside a
+                privacy-safe partner portal.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold">
+                <Link
+                  href="/partners?type=REFERRAL_AGENT"
+                  className="inline-flex items-center gap-1 text-teal-700 hover:text-teal-800"
+                >
+                  Referral Partner
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+                <Link
+                  href="/partners?type=TRAVEL_PARTNER"
+                  className="inline-flex items-center gap-1 text-slate-700 hover:text-teal-700"
+                >
+                  Travel Partner
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
