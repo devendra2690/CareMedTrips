@@ -248,10 +248,17 @@ export default function PrivacyPage() {
               Request a copy, correction, or deletion of your account and
               uploaded files by emailing{" "}
               <a
-                href="mailto:support@caremedtrips.com"
+                href="mailto:info@caremedtrips.com"
                 className="text-teal-700 underline underline-offset-4"
               >
-                support@caremedtrips.com
+                info@caremedtrips.com
+              </a>{" "}
+              or call{" "}
+              <a
+                href="tel:+917588041891"
+                className="whitespace-nowrap text-teal-700 underline underline-offset-4"
+              >
+                +91-7588041891
               </a>
               . (Certain records may be retained where legally required.)
             </li>
@@ -280,10 +287,17 @@ export default function PrivacyPage() {
             post the revised date at the top of this page. For privacy questions
             or data requests, contact{" "}
             <a
-              href="mailto:support@caremedtrips.com"
+              href="mailto:info@caremedtrips.com"
               className="text-teal-700 underline underline-offset-4"
             >
-              support@caremedtrips.com
+              info@caremedtrips.com
+            </a>{" "}
+            or{" "}
+            <a
+              href="tel:+917588041891"
+              className="whitespace-nowrap text-teal-700 underline underline-offset-4"
+            >
+              +91-7588041891
             </a>
             .
           </p>

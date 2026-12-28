@@ -190,12 +190,19 @@ export default function AboutPage() {
           <p className="mt-1.5 text-sm text-teal-100">
             Reach our coordination team at{" "}
             <a
-              href="mailto:support@caremedtrips.com"
+              href="mailto:info@caremedtrips.com"
               className="font-semibold text-white underline underline-offset-4"
             >
-              support@caremedtrips.com
+              info@caremedtrips.com
             </a>{" "}
-            or explore verified dossiers openly.
+            or{" "}
+            <a
+              href="tel:+917588041891"
+              className="whitespace-nowrap font-semibold text-white underline underline-offset-4"
+            >
+              +91-7588041891
+            </a>
+            , or explore verified dossiers openly.
           </p>
         </div>
         <Link

@@ -216,10 +216,17 @@ export default function TermsPage() {
           <p className="mt-2">
             Questions about these Terms &amp; Conditions can be sent to{" "}
             <a
-              href="mailto:support@caremedtrips.com"
+              href="mailto:info@caremedtrips.com"
               className="text-teal-700 underline underline-offset-4"
             >
-              support@caremedtrips.com
+              info@caremedtrips.com
+            </a>{" "}
+            or{" "}
+            <a
+              href="tel:+917588041891"
+              className="whitespace-nowrap text-teal-700 underline underline-offset-4"
+            >
+              +91-7588041891
             </a>
             .
           </p>

@@ -81,6 +81,10 @@ export async function GET() {
     "## Common Questions",
     ...GENERAL_FAQS.slice(0, 4).map((f) => `- **${f.question}** ${f.answer}`),
     "",
+    "## Contact",
+    "- Email: info@caremedtrips.com",
+    "- Phone / WhatsApp: +91-7588041891",
+    "",
   );
 
   return new NextResponse(lines.join("\n"), {

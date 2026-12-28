@@ -68,9 +68,18 @@ export default function HomePage() {
     name: "CareMedTrips",
     url: baseUrl,
     logo: `${baseUrl}/apple-icon`,
+    email: "info@caremedtrips.com",
+    telephone: "+91-7588041891",
     description:
       "End-to-end medical tourism coordination connecting international patients with verified NMC & FRCS surgeons and JCI & NABH accredited hospitals in India.",
     areaServed: "Worldwide",
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer support",
+      email: "info@caremedtrips.com",
+      telephone: "+91-7588041891",
+      availableLanguage: ["English", "Hindi"],
+    },
     medicalSpecialty: [
       "Orthopedic",
       "Cardiovascular",

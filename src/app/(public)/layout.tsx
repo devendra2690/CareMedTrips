@@ -20,6 +20,23 @@ export default function PublicLayout({
               Direct hospital payments. NMC &amp; JCI/NABH verified partners. ©
               2026 CareMedTrips.
             </p>
+            <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-600">
+              <a
+                href="mailto:info@caremedtrips.com"
+                className="hover:text-teal-700"
+              >
+                info@caremedtrips.com
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <a
+                href="tel:+917588041891"
+                className="whitespace-nowrap hover:text-teal-700"
+              >
+                +91-7588041891
+              </a>
+            </p>
           </div>
           <nav
             aria-label="Footer navigation"
